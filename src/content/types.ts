@@ -73,6 +73,15 @@ export type EchelonCode =
   | "front";
 
 /** The icon drawn inside the symbol frame, which is what states its arm. */
+/**
+ * The credit an item carries when its picture is a drawing made for this app
+ * rather than a photograph taken by someone else.
+ *
+ * Every other item links back to the page its photograph came from, and a test
+ * enforces that. A drawing has no such page: the credit is the whole provenance.
+ */
+export const OWN_DRAWING_CREDIT = "Line drawing — Armed Forces Atlas";
+
 export type UnitIcon =
   | "infantry"
   | "motor-rifle"

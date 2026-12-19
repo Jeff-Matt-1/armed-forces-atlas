@@ -1,3 +1,4 @@
+import { OWN_DRAWING_CREDIT } from "@/content/types";
 import type { Item } from "@/content/types";
 
 /**
@@ -213,5 +214,37 @@ export const lightVehicles: Item[] = [
     crew: null,
     service: "In service",
     sort: 7,
+  },
+  {
+    slug: "ulan-2",
+    blockSlug: "light-vehicles",
+    name: "Ulan-2",
+    aka: null,
+    // No freely licensed photograph of this vehicle exists: mil.ru does not
+    // answer from outside Russia, Commons has nothing, and the press coverage
+    // is all rights-reserved. This is a side elevation drawn from a press
+    // photograph -- the vehicle itself, from a viewpoint the photograph does
+    // not use, so none of the photographer's framing is reproduced.
+    imageUrl: "/images/items/ulan-2.svg",
+    imageCredit: OWN_DRAWING_CREDIT,
+    imagePage: null,
+    armament: null,
+    rangeText: null,
+    cues: [
+      "Open flatbed behind a short three-seat cab, on a GAZ Sobol 4x4 chassis",
+      "No doors — rubberised curtains that hook up out of the way",
+      "Flat nose with no bonnet at all — the windscreen starts almost above the bumper",
+      "Net and a quick-release awning closing the gap between cab and bed",
+      "Jammer domes on the cab roof on most vehicles in the field",
+    ],
+    placements: [
+      "Forward resupply and casualty evacuation for motor rifle brigades",
+      "Carries small assault groups the last kilometres into the drone kill-zone",
+    ],
+    doctrineNote:
+      "This exists because the kill-zone grew. Drones and registered artillery now cover several kilometres in front of the defence, so a truck cannot reach a forward position and men on foot are exposed too long. What it replaces is not the Urals, which stopped going forward years ago, but the UAZ vans that repair shops had been cutting the doors and roofs off to do the same job. The bed takes stretchers, or ten men once the top panels come out to leave benches. It leaves the factory bare: the jammer domes, the netting and the machine gun mounts are added by the unit receiving it.",
+    crew: "3 + 10",
+    service: "In service, mass fielding announced March 2026",
+    sort: 8,
   },
 ];

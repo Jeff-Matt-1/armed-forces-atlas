@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { blocks, items } from "@/content/russia";
+import { OWN_DRAWING_CREDIT } from "@/content/types";
 import { allPlacements, itemsOfBlock } from "@/lib/content";
 import {
   armamentQuestion,
@@ -147,7 +148,13 @@ describe("content wiring", () => {
   });
 
   test("every item has an image and a credit for it", () => {
-    const uncredited = items.filter((i) => !i.imageUrl || !i.imageCredit || !i.imagePage);
+    // A borrowed photograph must link back to where it came from. A drawing
+    // made here has nowhere to link, so it is held to the credit alone --
+    // and only to the exact credit, never to prose that merely looks like it.
+    const uncredited = items.filter(
+      (i) =>
+        !i.imageUrl || !i.imageCredit || (!i.imagePage && i.imageCredit !== OWN_DRAWING_CREDIT),
+    );
     expect(uncredited.map((i) => i.slug)).toEqual([]);
   });
 });

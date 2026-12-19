@@ -141,4 +141,21 @@ export const etLightVehicles: Record<string, ItemTranslation> = {
       "Kaitstud kiirabiauto, mitte lahingumasin ja tema kohalolek märgib haavatute kogumispunkti või evakuatsioonimarsruuti. Tema äratundmine annab rohkem teadmist positsiooni kohta kui masina enda võimekuse kohta.",
     service: "Kasutuses",
   },
+  "ulan-2": {
+    cues: [
+      "Avatud madel lühikese kolmekohalise kabiini taga, GAZ Soboli nelikveolisel vundamendil",
+      "Uksi ei ole — nende asemel kummeeritud kardinad, mis saab üles haakida",
+      "Lame nina ilma mootorikatteta — esiklaas algab peaaegu kaitseraua kohalt",
+      "Võrk ja kiirelt eemaldatav tent kabiini ja madeli vahel",
+      "Segajakuplid kabiini katusel enamikul rindel olevatest masinatest",
+    ],
+    placements: [
+      "Motolaskurbrigaadide eesliini varustamine ja haavatute evakueerimine",
+      "Viib väikesed rühmad viimased kilomeetrid droonide tapatsooni",
+    ],
+    doctrineNote:
+      "See masin on olemas sellepärast, et tapatsoon on kasvanud. Droonid ja sissemõõdetud suurtükituli katavad nüüd mitu kilomeetrit kaitse ees, nii et veoauto eesmisele positsioonile ei jõua ning jalgsi liikuja on liiga kaua lagedal. Ta ei asenda Urale, mis lakkasid ettepoole sõitmast juba aastaid tagasi, vaid UAZ-kaubikuid, millelt remondikojad olid sama töö jaoks uksi ja katuseid maha lõiganud. Madelile mahuvad kanderaamid või kümme meest, kui ülemised paneelid välja võtta ning alles jäävad pingid. Tehasest tuleb ta paljana: segajakuplid, võrgud ja kuulipildujaalused paneb peale vastuvõttev üksus.",
+    crew: "3 + 10",
+    service: "Kasutuses, massiline väljastamine kuulutati välja 2026. aasta märtsis",
+  },
 };

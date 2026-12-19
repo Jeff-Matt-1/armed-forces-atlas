@@ -341,7 +341,7 @@ const en = {
   "about.structureRest":
     "(Akademia Wojsk L\u0105dowych, 2026), whose information is current to the end of 2024. Facts are taken from both; the wording is this site's own. Current orders of battle, district boundaries and newly raised branches are checked against open reporting, because they change faster than any book.",
   "about.photographs":
-    "Photographs come from Wikimedia Commons and are reproduced here under their original licences, with the author and licence shown on each card and linked back to the Commons file page. Copies are served from this site rather than hotlinked, and are resized for web delivery; no other alteration is made.",
+    "Photographs come from Wikimedia Commons and are reproduced here under their original licences, with the author and licence shown on each card and linked back to the Commons file page. Copies are served from this site rather than hotlinked, and are resized for web delivery; no other alteration is made. Where no freely licensed photograph of a vehicle exists, the card carries a side elevation drawn for this app instead, credited as a drawing rather than a photograph.",
   "about.placements":
     "Force-structure placements describe common, openly reported practice. Organisations change; treat placements as typical rather than absolute.",
   "about.imageCredits": "Image credits",
@@ -836,7 +836,7 @@ const et: Record<StringKey, string> = {
   "about.structureRest":
     "(Akademia Wojsk L\u0105dowych, 2026), mille andmed ulatuvad 2024. aasta l\u00f5puni. Faktid on v\u00f5etud m\u00f5lemast, s\u00f5nastus on selle saidi oma. Praegused lahingukoosseisud, ringkonnapiirid ja \u00e4sja loodud relvaliigid on kontrollitud avalike allikate vastu, sest need muutuvad kiiremini kui \u00fckski raamat.",
   "about.photographs":
-    "Fotod pärinevad Wikimedia Commonsist ja on siin taasesitatud nende algsete litsentside alusel; autor ja litsents on näidatud igal kaardil ning viidatud tagasi Commonsi faililehele. Koopiaid serveeritakse sellelt saidilt, mitte ei laadita mujalt ja need on veebi jaoks vähendatud; muid muudatusi ei tehta.",
+    "Fotod pärinevad Wikimedia Commonsist ja on siin taasesitatud nende algsete litsentside alusel; autor ja litsents on näidatud igal kaardil ning viidatud tagasi Commonsi faililehele. Koopiaid serveeritakse sellelt saidilt, mitte ei laadita mujalt ja need on veebi jaoks vähendatud; muid muudatusi ei tehta. Kui sõidukist ei ole vaba litsentsiga fotot olemas, on kaardil selle asemel rakenduse jaoks joonistatud külgvaade, mis on märgitud joonisena, mitte fotona.",
   "about.placements":
     "Kirjeldatud kohad lahingukorras vastavad tavapärasele avalikult teadaolevale praktikale. Koosseisud muutuvad; käsitle neid tüüpiliste, mitte absoluutsetena.",
   "about.imageCredits": "Piltide autorid",
