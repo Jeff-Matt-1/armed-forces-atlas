@@ -112,11 +112,41 @@ export const branchFormations: Formation[] = [
   },
 
   {
-    slug: "recon-troops",
+    slug: "special-troops",
     parent: "ground-forces",
     kind: "branch",
-    name: "Reconnaissance Troops",
-    aka: "Razvedyvatelnye voyska",
+    name: "Special Troops and Services",
+    aka: "Spetsialnye voyska i sluzhby",
+    category: null,
+    echelon: null,
+    // No symbol. This is a heading in the Ministry's own listing, not a unit
+    // that would ever be drawn on a map.
+    icon: null,
+    strength: null,
+    commander: null,
+    summary:
+      "Not special forces. The Ministry of Defence lists the Ground Forces as four arms of service and, beside them, the formations of the special troops and services: reconnaissance, signal, electronic warfare, engineer, NBC protection, information operations, technical support and rear security. These make the arms possible rather than manoeuvring in their own right, and not one of them is an arm.",
+    composition: [
+      "Reconnaissance, signal and electronic warfare units",
+      "Engineer and NBC protection units",
+      "Information operations, technical support and rear security units",
+    ],
+    equipment: [],
+    doctrineNote:
+      "A reader who counts reconnaissance as a fifth arm will expect it to hold ground, which it never does. The special troops are measured by what they let the manoeuvre and artillery units do, and they are distributed rather than concentrated: most of them are met again further down this page as a battalion or a company inside a brigade.",
+    sort: 14,
+  },
+
+  {
+    slug: "recon-troops",
+    parent: "special-troops",
+    kind: "branch",
+    // There is no "Razvedyvatelnye voyska" in the Ministry's structure: the
+    // listing says "razvedyvatelnye soyedineniya i voinskie chasti", and the
+    // doctrinal term for what these units do is voyskovaya razvedka. Calling
+    // it an arm of troops invented a branch that does not exist.
+    name: "Reconnaissance Units",
+    aka: "Voyskovaya razvedka",
     category: null,
     echelon: null,
     icon: "recon",
@@ -133,12 +163,12 @@ export const branchFormations: Formation[] = [
     equipment: ["brm-1k", "brdm-2", "prp-4a-argus", "snar-10", "orlan-10"],
     doctrineNote:
       "Reconnaissance here is the front half of a reconnaissance-fires system rather than an end in itself: its product is a target for the guns. That makes the artillery's own reconnaissance vehicle a higher-value objective than most tanks.",
-    sort: 14,
+    sort: 15,
   },
 
   {
     slug: "engineer-troops",
-    parent: "ground-forces",
+    parent: "special-troops",
     kind: "branch",
     name: "Engineer Troops",
     aka: "Inzhenernye voyska",
@@ -157,12 +187,12 @@ export const branchFormations: Formation[] = [
     equipment: ["imr-3m", "bat-2", "bmr-3m", "ur-77", "pmp", "mt-55", "gmz-3"],
     doctrineNote:
       "Mobility is treated as a combat function rather than a support one. River crossing in particular is a planned set-piece, so a pontoon column moving forward is among the clearest indicators of intent a formation gives away.",
-    sort: 15,
+    sort: 18,
   },
 
   {
     slug: "signal-troops",
-    parent: "ground-forces",
+    parent: "special-troops",
     kind: "branch",
     name: "Signal Troops",
     aka: "Voyska svyazi",
@@ -186,7 +216,7 @@ export const branchFormations: Formation[] = [
 
   {
     slug: "ew-troops",
-    parent: "ground-forces",
+    parent: "special-troops",
     kind: "branch",
     name: "Electronic Warfare Troops",
     aka: "Voyska radioelektronnoy borby (REB)",
@@ -210,7 +240,7 @@ export const branchFormations: Formation[] = [
 
   {
     slug: "nbc-troops",
-    parent: "ground-forces",
+    parent: "special-troops",
     kind: "branch",
     name: "NBC Protection Troops",
     aka: "Voyska radiatsionnoy, khimicheskoy i biologicheskoy zashchity (RKhBZ)",
@@ -229,6 +259,6 @@ export const branchFormations: Formation[] = [
     equipment: ["rkhm-6", "tos-1a", "rpo-a-shmel"],
     doctrineNote:
       "The arm exists because the force still plans to fight on a battlefield where nuclear and chemical weapons have been used. Its routine peacetime work is smoke and decontamination, but the structure is sized for the harder case.",
-    sort: 18,
+    sort: 19,
   },
 ];

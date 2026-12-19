@@ -193,8 +193,21 @@ export const etFormations: Record<string, FormationTranslation> = {
     doctrineNote:
       "Kuna iga tasand kannab oma katet, asub koosseis mitme kattuva süsteemi all, mitte ühe all. See, millist kihti sa näed, ütleb millisele tasandile vaadeldav maa-ala kuulub.",
   },
+  "special-troops": {
+    name: "Eriväed ja -teenistused",
+    summary:
+      "Mitte erioperatsioonide väed. Kaitseministeerium loetleb maaväe nelja relvaliigina ning nende kõrval erivägede ja -teenistuste koosseisud: luure, side, elektroonilise võitluse, pioneeri, KBRT-kaitse, infooperatsioonide, tehnilise toetuse ja tagalakaitse omad. Need teevad relvaliikide tegevuse võimalikuks, kuid ise nad ei manööverda ning ükski neist ei ole relvaliik.",
+    composition: [
+      "Luure-, side- ja elektroonilise võitluse üksused",
+      "Pioneeri- ja KBRT-kaitse üksused",
+      "Infooperatsioonide, tehnilise toetuse ja tagalakaitse üksused",
+    ],
+    doctrineNote:
+      "Luure pidamine viiendaks relvaliigiks tekitab ootuse, et ta maad hoiab. Seda luure ei tee. Erivägesid mõõdetakse selle järgi, mida nad manööver- ja suurtükiüksustel teha võimaldavad. Nad on laiali jaotatud, mitte koondatud: enamik neist tuleb sellel lehel allpool uuesti ette pataljoni või kompaniina brigaadi koosseisus.",
+  },
+
   "recon-troops": {
-    name: "Luurevägi",
+    name: "Luureüksused",
     strength: "Brigaadis luurepataljon, manööverpataljonis luurerühm",
     summary:
       "Oma luure igal tasandil, eraldi GRU eriotstarbelistest brigaadidest. Brigaadi luurepataljonil on soomustatud luuremasinad ja jalgsipatrullid; allpool moodustavad pataljonid ja kompaniid patrulle oma koosseisust siis kui vaja.",
