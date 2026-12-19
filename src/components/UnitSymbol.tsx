@@ -18,15 +18,21 @@ import { cn } from "@/lib/utils";
  */
 
 const CX = 50;
-const CY = 56;
-const HALF_W = 44;
-const HALF_H = 32;
+const CY = 62;
+
+/**
+ * Half the diagonal, the same across and down: the hostile frame is a square
+ * standing on a corner, not a flattened lozenge. It used to be 88 wide by 64
+ * tall, which read as a squashed diamond and left far less headroom above the
+ * icon than beside it.
+ */
+const HALF = 38;
 
 /** The inscribed box the icons are drawn in. */
 const L = 30;
 const R = 70;
-const T = 42;
-const B = 70;
+const T = CY - 14;
+const B = CY + 14;
 
 const DOTS: Partial<Record<EchelonCode, number>> = { squad: 1, platoon: 3 };
 const BARS: Partial<Record<EchelonCode, number>> = { company: 1, battalion: 2, regiment: 3 };
@@ -253,9 +259,11 @@ export function UnitSymbol({ icon, echelon, size = 72, label, className }: Props
   if (!icon && !echelon) return null;
   return (
     <svg
-      viewBox="0 0 100 94"
+      // The window is cropped to the frame's own width so a square diamond
+      // still renders at the width the caller asks for.
+      viewBox="6 0 88 104"
       width={size}
-      height={(size * 94) / 100}
+      height={(size * 104) / 88}
       role="img"
       aria-label={label ?? "Unit symbol"}
       className={cn("text-primary", className)}
@@ -263,7 +271,7 @@ export function UnitSymbol({ icon, echelon, size = 72, label, className }: Props
       {label && <title>{label}</title>}
       {echelon && <Amplifier echelon={echelon} />}
       <path
-        d={`M${CX - HALF_W} ${CY} L${CX} ${CY - HALF_H} L${CX + HALF_W} ${CY} L${CX} ${CY + HALF_H} Z`}
+        d={`M${CX - HALF} ${CY} L${CX} ${CY - HALF} L${CX + HALF} ${CY} L${CX} ${CY + HALF} Z`}
         fill="currentColor"
         fillOpacity={0.08}
         stroke="currentColor"
