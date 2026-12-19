@@ -446,10 +446,10 @@ const en = {
   // Force structure
   "orbat.title": "Order of battle drill",
   "orbat.lead":
-    "A brigade with one unit taken out of it, and symbols to read. Nothing here is above brigade level.",
+    "A formation with one of its sub-units taken out of it, and symbols to read. Nothing here is above brigade level.",
   "orbat.back": "Back to the structure",
   "orbat.cta": "Drill the structure",
-  "orbat.ctaHint": "Put the missing unit back into the brigade, and read what the symbols say.",
+  "orbat.ctaHint": "Put the missing sub-unit back where it belongs, and read what the symbols say.",
   "orbat.promptMissing": "Which unit is missing?",
   "orbat.promptName": "Which unit does this symbol show?",
   "orbat.promptEchelon": "What size is this unit?",
@@ -955,10 +955,10 @@ const et: Record<StringKey, string> = {
   // Force structure
   "orbat.title": "Lahingukoosseisu harjutus",
   "orbat.lead":
-    "Brigaad, millest on üks üksus välja võetud, ning sümbolid mida lugeda. Midagi ei ole siin brigaadist kõrgemal.",
+    "Koosseis, millest on üks allüksus välja võetud, ning sümbolid mida lugeda. Midagi ei ole siin brigaadist kõrgemal.",
   "orbat.back": "Tagasi struktuuri juurde",
   "orbat.cta": "Harjuta struktuuri",
-  "orbat.ctaHint": "Pane puuduv üksus brigaadi tagasi ning loe välja mida sümbolid ütlevad.",
+  "orbat.ctaHint": "Pane puuduv allüksus oma kohale tagasi ning loe välja mida sümbolid ütlevad.",
   "orbat.promptMissing": "Milline üksus on puudu?",
   "orbat.promptName": "Millist üksust see sümbol näitab?",
   "orbat.promptEchelon": "Kui suur see üksus on?",

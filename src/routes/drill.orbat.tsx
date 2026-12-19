@@ -14,12 +14,12 @@ export const Route = createFileRoute("/drill/orbat")({
       {
         name: "description",
         content:
-          "Fill the gap in a Russian motor rifle brigade's tree, and read the unit symbols: which arm the icon shows and which size the amplifier above it means.",
+          "Fill the gap in a Russian unit's order of battle, and read the unit symbols: which arm the icon shows and which size the amplifier above it means.",
       },
       { property: "og:title", content: "Order of Battle Drill — Russian Brigade Structure" },
       {
         property: "og:description",
-        content: "A brigade with one unit missing. Put the right symbol back.",
+        content: "An order of battle with one sub-unit missing. Put the right symbol back.",
       },
     ],
   }),

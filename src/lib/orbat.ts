@@ -1,5 +1,5 @@
 import type { EchelonCode, Formation } from "@/content/types";
-import { childrenOf, descendantsOf, getFormation } from "@/lib/structure";
+import { allFormations, childrenOf, descendantsOf, getFormation, pathTo } from "@/lib/structure";
 
 /**
  * Order-of-battle drills, over the brigade and everything beneath it.
@@ -11,18 +11,35 @@ import { childrenOf, descendantsOf, getFormation } from "@/lib/structure";
  */
 export const DRILL_ROOT = "motor-rifle-brigade";
 
-/**
- * A brigade has sixteen children. Showing them all makes a wall rather than a
- * tree, and on a phone it pushes the symbols to tap on below the fold.
- */
-const MAX_SIBLINGS = 4;
 const OPTIONS = 4;
+
+/** Smallest to largest, so one echelon can be compared with another. */
+const LADDER: EchelonCode[] = [
+  "squad",
+  "platoon",
+  "company",
+  "battalion",
+  "regiment",
+  "brigade",
+  "division",
+  "corps",
+  "army",
+  "front",
+];
+
+const rank = (echelon: EchelonCode | null) => (echelon ? LADDER.indexOf(echelon) : -1);
 
 export type OrbatQuestion =
   | {
       kind: "missing-child";
       parent: Formation;
-      /** The siblings on display, with the gap already cut out of them. */
+      /**
+       * Every other child, in the order the structure pages list them, so the
+       * row on screen is the formation's real order of battle rather than a
+       * sample of it. A brigade drawn as four of its sixteen sub-units is not
+       * recognisably a brigade, and a reader cannot reason about a shape that
+       * was picked at random.
+       */
       shown: Formation[];
       /** Where in `shown` the missing unit belongs. */
       gapIndex: number;
@@ -73,37 +90,61 @@ function distinctByLook(candidates: Formation[], against: Formation[], want: num
 /**
  * A formation's tree with one child removed, and four symbols to fill it.
  *
- * The distractors are drawn from elsewhere in the tree rather than invented,
- * so every option is a unit that genuinely exists — the question is whether it
- * belongs *here*, which is the thing worth knowing.
+ * A wrong answer has to be a unit that is not in this formation at all. It is
+ * not enough for it to be absent from the row on screen: a tank company and a
+ * mortar battery are both inside a motor rifle brigade, two levels down, so
+ * offering either as the wrong answer to "what is missing from this brigade"
+ * asks the reader to call a unit foreign when it is not. Everything beneath
+ * the parent is therefore barred, not merely its direct children.
+ *
+ * At most one wrong answer per arm, which stops the giveaway pattern of three
+ * parachute units beside one of something else, where the odd one out can be
+ * picked without reading anything.
  */
 export function missingChildQuestion(
   parent: Formation,
   rng: () => number = Math.random,
+  hide?: string,
 ): OrbatQuestion | null {
   const children = childrenOf(parent.slug).filter((c) => c.icon);
   if (children.length < 3) return null;
 
-  const answer = shuffle(children, rng)[0]!;
-  const siblings = shuffle(
-    children.filter((c) => c.slug !== answer.slug),
-    rng,
-  ).slice(0, MAX_SIBLINGS);
+  const answer = hide ? children.find((c) => c.slug === hide) : shuffle(children, rng)[0];
+  if (!answer) return null;
+  const gapIndex = children.indexOf(answer);
+  const shown = children.filter((c) => c.slug !== answer.slug);
 
-  // Distractors must not be children of this parent -- one of those would be a
-  // second correct answer -- and must not look like the answer or each other.
-  const elsewhere = shuffle(
-    drillPool().filter(
-      (f) => f.icon && f.slug !== parent.slug && !children.some((c) => c.slug === f.slug),
+  // Barred: the formation itself, everything inside it, and the chain above it.
+  const inside = new Set([
+    parent.slug,
+    ...descendantsOf(parent.slug).map((f) => f.slug),
+    ...pathTo(parent.slug).map((f) => f.slug),
+  ]);
+  const candidates = shuffle(
+    allFormations.filter(
+      (f) =>
+        f.icon &&
+        f.echelon &&
+        !inside.has(f.slug) &&
+        // A unit the size of the parent, or larger, could never be under it,
+        // so offering one is not a question worth asking.
+        rank(f.echelon) < rank(parent.echelon),
     ),
     rng,
   );
-  const sameSize = elsewhere.filter((f) => f.echelon === answer.echelon);
-  const wrong = distinctByLook([...sameSize, ...elsewhere], [answer, ...siblings], OPTIONS - 1);
+
+  const takenLooks = new Set([answer, ...shown].map(look));
+  const takenArms = new Set<string>();
+  const wrong: Formation[] = [];
+  for (const c of candidates) {
+    if (takenLooks.has(look(c)) || takenArms.has(c.icon!)) continue;
+    takenLooks.add(look(c));
+    takenArms.add(c.icon!);
+    wrong.push(c);
+    if (wrong.length === OPTIONS - 1) break;
+  }
   if (wrong.length < OPTIONS - 1) return null;
 
-  const shown = [...siblings];
-  const gapIndex = Math.floor(rng() * (shown.length + 1));
   return {
     kind: "missing-child",
     parent,
@@ -112,6 +153,11 @@ export function missingChildQuestion(
     answer,
     options: shuffle([answer, ...wrong], rng),
   };
+}
+
+/** Every formation whose tree can carry an honest question. */
+export function drillParents(): Formation[] {
+  return drillPool().filter((p) => missingChildQuestion(p, () => 0) !== null);
 }
 
 /** A symbol, and four units it might be. */
@@ -168,21 +214,20 @@ export function readEchelonQuestion(
  *
  * The tree questions come first in the weighting because they are the ones
  * that teach shape; the symbol questions exist so that a reader who cannot yet
- * read an amplifier is not simply stuck.
+ * read an amplifier is not simply stuck. Every child of every usable parent
+ * gets its own tree question, so the round is drawn from the whole order of
+ * battle rather than from two or three lucky draws.
  */
 export function buildOrbatDrill(length = 10, rng: () => number = Math.random): OrbatQuestion[] {
-  const pool = drillPool();
-  const parents = pool.filter((f) => childrenOf(f.slug).filter((c) => c.icon).length >= 3);
-
-  const tree = parents
-    .flatMap((p) => [missingChildQuestion(p, rng), missingChildQuestion(p, rng)])
+  const tree = drillParents()
+    .flatMap((p) => childrenOf(p.slug).map((c) => missingChildQuestion(p, rng, c.slug)))
     .filter((q): q is OrbatQuestion => q !== null);
-  const symbols = shuffle(pool, rng)
-    .slice(0, 12)
+  const symbols = shuffle(drillPool(), rng)
+    .slice(0, 14)
     .flatMap((f) => [nameUnitQuestion(f, rng), readEchelonQuestion(f, rng)])
     .filter((q): q is OrbatQuestion => q !== null);
 
-  const wantTree = Math.ceil(length * 0.6);
+  const wantTree = Math.min(Math.ceil(length * 0.6), tree.length);
   return shuffle(
     [
       ...shuffle(tree, rng).slice(0, wantTree),

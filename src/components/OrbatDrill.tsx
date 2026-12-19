@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 type Verdict = "right" | "wrong";
 
 /** The dashed frame a missing unit leaves behind. */
-function Gap({ state }: { state: Verdict | null }) {
+function Gap({ state, size }: { state: Verdict | null; size: number }) {
   return (
     <svg
       viewBox="6 0 88 104"
-      width={56}
-      height={(56 * 104) / 88}
+      width={size}
+      height={(size * 104) / 88}
       aria-hidden="true"
       className={cn(
         "shrink-0",
@@ -38,13 +38,15 @@ function Slot({
   question,
   placed,
   verdict,
+  size,
 }: {
   question: Extract<OrbatQuestion, { kind: "missing-child" }>;
   placed: string | null;
   verdict: Verdict | null;
+  size: number;
 }) {
   const unit = placed ? question.options.find((o) => o.slug === placed) : undefined;
-  if (!unit) return <Gap state={null} />;
+  if (!unit) return <Gap state={null} size={size} />;
   return (
     <span
       className={cn(
@@ -57,7 +59,7 @@ function Slot({
       <UnitSymbol
         icon={unit.icon}
         echelon={unit.echelon}
-        size={56}
+        size={size}
         label={unit.name}
         className={verdict === "right" ? "text-emerald-400" : "text-red-400"}
       />
@@ -110,6 +112,11 @@ export function OrbatDrill({
     setSpent([]);
   }
 
+  // A full order of battle can run to ten sub-units. Drawing them at the size
+  // a three-unit company uses would push the symbols to tap on off the screen.
+  const dense = question.kind === "missing-child" && question.shown.length >= 7;
+  const cellSize = dense ? 44 : 56;
+
   const prompt =
     question.kind === "missing-child"
       ? t("orbat.promptMissing")
@@ -148,8 +155,8 @@ export function OrbatDrill({
                 if (i === question.gapIndex) {
                   return (
                     <span key="gap" className="flex w-20 flex-col items-center gap-1">
-                      <Slot question={question} placed={picked} verdict={verdict} />
-                      <span className="text-center text-[10px] leading-tight break-words hyphens-auto text-muted-foreground">
+                      <Slot question={question} placed={picked} verdict={verdict} size={cellSize} />
+                      <span className="w-full text-center text-[10px] leading-tight [overflow-wrap:anywhere] text-muted-foreground">
                         {verdict === "right"
                           ? question.answer.name
                           : /* keep the gap unnamed, or it answers itself */ "—"}
@@ -163,11 +170,11 @@ export function OrbatDrill({
                     <UnitSymbol
                       icon={child.icon}
                       echelon={child.echelon}
-                      size={56}
+                      size={cellSize}
                       label={child.name}
                       className="text-muted-foreground"
                     />
-                    <span className="text-center text-[10px] leading-tight break-words hyphens-auto text-muted-foreground">
+                    <span className="w-full text-center text-[10px] leading-tight [overflow-wrap:anywhere] text-muted-foreground">
                       {child.name}
                     </span>
                   </span>
