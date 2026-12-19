@@ -444,6 +444,19 @@ const en = {
     "Numbers reach the roster when a trainee's device has a connection. A seat that has been studying with no connection shows its study day and how old the data is.",
 
   // Force structure
+  "orbat.title": "Order of battle drill",
+  "orbat.lead":
+    "A brigade with one unit taken out of it, and symbols to read. Nothing here is above brigade level.",
+  "orbat.back": "Back to the structure",
+  "orbat.cta": "Drill the structure",
+  "orbat.ctaHint": "Put the missing unit back into the brigade, and read what the symbols say.",
+  "orbat.promptMissing": "Which unit is missing?",
+  "orbat.promptName": "Which unit does this symbol show?",
+  "orbat.promptEchelon": "What size is this unit?",
+  "orbat.right": "That is the one.",
+  "orbat.next": "Next",
+  "orbat.again": "Go again",
+  "orbat.score": "Right first time:",
   "nav.structure": "Structure",
   "structure.eyebrow": "Force structure",
   "structure.title": "The Russian force, top down",
@@ -940,6 +953,19 @@ const et: Record<StringKey, string> = {
     "Numbrid jõuavad nimekirja siis, kui õppuri seadmel on ühendus. Ilma ühenduseta õppinud koha juures on näha õppepäev ja andmete vanus.",
 
   // Force structure
+  "orbat.title": "Lahingukoosseisu harjutus",
+  "orbat.lead":
+    "Brigaad, millest on üks üksus välja võetud, ning sümbolid mida lugeda. Midagi ei ole siin brigaadist kõrgemal.",
+  "orbat.back": "Tagasi struktuuri juurde",
+  "orbat.cta": "Harjuta struktuuri",
+  "orbat.ctaHint": "Pane puuduv üksus brigaadi tagasi ning loe välja mida sümbolid ütlevad.",
+  "orbat.promptMissing": "Milline üksus on puudu?",
+  "orbat.promptName": "Millist üksust see sümbol näitab?",
+  "orbat.promptEchelon": "Kui suur see üksus on?",
+  "orbat.right": "Just see.",
+  "orbat.next": "Edasi",
+  "orbat.again": "Uuesti",
+  "orbat.score": "Esimesel katsel õigesti:",
   "nav.structure": "Struktuur",
   "structure.eyebrow": "Jõustruktuur",
   "structure.title": "Vene jõud ülalt alla",

@@ -801,4 +801,244 @@ export const etFormations: Record<string, FormationTranslation> = {
     doctrineNote:
       "Eelhoiatus on see osa, mis kõigele muule loeb: aeg mille see annab, teeb võimalikuks hoiatuse peale laskmise hoiaku ning tagab seeläbi kogu heidutuse.",
   },
+  "antitank-battalion": {
+    name: "Tankitõrjedivisjon",
+    strength: "Umbes 200",
+    commander: "Mayor või Podpolkovnik",
+    summary:
+      "Brigaadi vastus soomukitele, mille peale ta ei taha oma tanke kulutada. Kaks juhitavate rakettide patareid, mida hoitakse brigaadiülema käes reservina, mitte ei jagata motolaskurpataljonide vahel laiali.",
+    composition: [
+      "Kaks tankitõrjeraketipatareid Kornet-S või Shturm-S-ga",
+      "Juhtimisrühm ja varustusrühm",
+    ],
+    doctrineNote:
+      "Ta antakse lahingusse tervikuna, mööda teed mille brigaadi pioneerid on juba läbi luuranud. Just see ettevalmistus laseb tal jõuda ohustatud tiivale enne soomukite saabumist, mitte pärast.",
+  },
+  "engineer-sapper-battalion": {
+    name: "Pioneeripataljon",
+    strength: "Umbes 300",
+    commander: "Podpolkovnik",
+    summary:
+      "Liikuvus oma pealetungile ja liikumatus vastase omale. Ta murrab läbi, ehitab ülepääse ja mineerib ning kaitses koostatakse mineerimisplaan enne tuleplaani.",
+    composition: [
+      "Pioneeri-sapöörikompanii",
+      "Pontoon- või sillakompanii",
+      "Takistuste kõrvaldamise kompanii miinitõrjemasinatega",
+      "Tehnika- ja varustusrühm",
+    ],
+    doctrineNote:
+      "Vene kaitse rajaneb takistustel, mida ründaja peab vaatluse all oleva tule käes ületama, nii et see pataljon otsustab kus lahing toimub. Mineerimiskiirus, mitte jalaväe kaevamine, määrab kui kiiresti positsioon tugevaks saab.",
+  },
+  "brigade-signal-battalion": {
+    name: "Sidepataljon",
+    strength: "Umbes 250",
+    commander: "Podpolkovnik",
+    summary:
+      "Brigaadi juhtimispunktid ja nendevahelised ühendused. Ta ehitab põhi-, varu- ja tagalajuhtimispunkti ning hoiab need rääkimas ka siis kui nad ümber paiknevad.",
+    composition: [
+      "Juhtimispunkti kompanii",
+      "Raadiorelee- ja kaablikompanii",
+      "Side turvalisuse jagu",
+    ],
+    doctrineNote:
+      "Brigaadi juhitakse masinatest, mitte hoonetest, ning enamik neist masinatest kuulub sellele pataljonile. Antennikobara leidmine on kiireim viis ülema leidmiseks.",
+  },
+  "brigade-ew-company": {
+    name: "Elektroonilise võitluse kompanii",
+    strength: "Umbes 80",
+    commander: "Kapitan või Mayor",
+    summary:
+      "Segamine ja suunamääramine brigaadi enda käes, eraldi raskematest elektroonilise võitluse üksustest mida hoitakse ringkonna tasandil. Tema töö käib droonide juhtimislinkide ja taktikaliste raadiote vastu.",
+    composition: [
+      "Segamisrühm taktikaliste raadiote ja droonilinkide vastu",
+      "Suunamääramisrühm",
+      "Tehnilise toetuse jagu",
+    ],
+    doctrineNote:
+      "Segaja annab oma asukoha igale kuulajale ise teada, nii et kompanii töötab puhangutena positsioonidelt mille ta seejärel maha jätab. Pidevalt saatev segaja on suurtükiväe sihtmärk.",
+  },
+  "brigade-nbc-company": {
+    name: "KBRT-kaitse kompanii",
+    strength: "Umbes 90",
+    commander: "Kapitan",
+    summary:
+      "Saastunud maastiku luure, inimeste ja masinate puhastamine ning suits. Kolmest ülesandest on tegelikult kasutuses suits.",
+    composition: ["KBRT-luurerühm", "Puhastusrühm", "Suitsurühm"],
+    doctrineNote:
+      "Suitsu käsitatakse manöövrivahendina, mitte viimase abinõuna. Lagedat maad ületavale rünnakule eelneb tavaliselt selle kompanii pandud kate, mis teeb tema masinatest usaldusväärse hoiatuse, et rünnak on tulemas.",
+  },
+  "sniper-company": {
+    name: "Snaiprikompanii",
+    strength: "Umbes 60",
+    commander: "Kapitan",
+    summary:
+      "Brigaadi väljaõpetatud laskurite varu, loodud pärast 2010. aastat ja kasutusel paaridena või väikeste gruppidena, mitte kompaniina.",
+    composition: ["Kolm snaiprirühma, kasutusel paaridena", "Vaatlus- ja varustusjagu"],
+    doctrineNote:
+      "Teda hoitakse keskselt, et ülem saaks lõiku tugevdada vaatluse, mitte tulega. Tema tegelik toode on ettekanne: paar mis vaatleb, on väärtuslikum kui see mis tulistab.",
+  },
+  "uav-company": {
+    name: "Mehitamata õhusõidukite kompanii",
+    strength: "Umbes 70",
+    commander: "Kapitan või Mayor",
+    summary:
+      "Brigaadi enda silmad eesliinist kaugemal ja allüksus mis on 2022. aastast kõige kiiremini kasvanud. Ta lennutab luuredroone suurtükiväe jaoks ning üha enam ka oma ründedroone.",
+    composition: [
+      "Luuredroonirühmad Orlan-10 ja Eleron-3-ga",
+      "Ründe- ja ringlevmoona element",
+      "Maapealse juhtimise ning hoolduse jaod",
+    ],
+    doctrineNote:
+      "See kompanii sulgeb luure- ja tulesüsteemi ringi brigaadi sees: tema droon leiab sihtmärgi ja brigaadi enda suurtükid teenindavad selle ära ilma kelleltki kõrgemalt küsimata. Aeg avastamisest esimese lasuni on brigaadi mõõt ning selle määrab just see kompanii.",
+  },
+  "mto-battalion": {
+    name: "Materiaal-tehnilise toetuse pataljon",
+    strength: "Umbes 400",
+    commander: "Podpolkovnik",
+    summary:
+      "Kütus, laskemoon, toit ja transport kogu brigaadile, lükatuna ratastel ettepoole pataljonideni.",
+    composition: [
+      "Autotranspordikompanii",
+      "Kütuse- ja määrdeainete kompanii",
+      "Varustus- ja teeninduskompanii",
+      "Välipagaritöökoda ning pesu- ja saunaelement",
+    ],
+    doctrineNote:
+      "Brigaadi ulatus on selle pataljoni veoautopark. Vene planeerimine eeldab varustamist umbes saja kilomeetri kauguselt raudteejaamast ning sellest kaugemal brigaad aeglustub, ükskõik mida tema lahingüksused veel suudavad.",
+  },
+  "repair-battalion": {
+    name: "Remondipataljon",
+    strength: "Umbes 200",
+    commander: "Podpolkovnik või Mayor",
+    summary:
+      "Evakueerimine ja remont ilma tehaseni jõudmata: ta veab ära selle mida saab pukseerida ja parandab selle mida saab väliparklas parandada.",
+    composition: [
+      "Soomusmasinate remondikompanii",
+      "Ratasmasinate ja suurtükiväe remondikompanii",
+      "Evakuatsioonirühm soomusevakuatsioonimasinatega",
+    ],
+    doctrineNote:
+      "Enamik Vene soomuskaotustest on mahajäetud, mitte hävitatud masinad, mis teeb evakuatsioonirühma väärtuslikumaks kui tema taga olevad remonditöökojad. Üleöö lahinguväljale jäänud tank on tavaliselt kaotatud tank.",
+  },
+  "brigade-medical-company": {
+    name: "Meditsiinikompanii",
+    strength: "Umbes 60",
+    commander: "Meditsiiniteenistuse Mayor",
+    summary:
+      "Haavatute kogumine ja esmane kirurgiline abi, mis asub ees olevate pataljoni meditsiinipunktide ja taga olevate haiglate vahel.",
+    composition: [
+      "Kogumis- ja triaažirühm",
+      "Kirurgiline element",
+      "Evakuatsioonirühm soomustatud ja ratasambulantsidega",
+    ],
+    doctrineNote:
+      "Nõrk lüli on evakueerimine, mitte ravi. Tagasisõit on nüüd ohtlik osa ning seepärast on esimene etapp üha enam langenud väikestele vähese jäljega masinatele, mitte tähistatud kiirabiautodele.",
+  },
+  "grenade-launcher-platoon": {
+    name: "Granaadiheitjarühm",
+    strength: "Umbes 26",
+    commander: "Leytenant",
+    summary:
+      "Kuus automaatgranaadiheitjat AGS-17: pataljoni oma allasurumistuli, mis asub kuulipildujate ja miinipildujate vahel.",
+    composition: ["Kolm jagu kahe AGS-17-ga", "Veetakse BTR-idel või MT-LB-del"],
+    doctrineNote:
+      "Ta katab vahe otsetule ja miinipildujapatarei vahel, pannes langeva tule kaevikusse kuhu vintpüssituli ei ulatu ja kuhu miinipildujate sisselaskmine võtaks liiga kaua.",
+  },
+  "battalion-antitank-platoon": {
+    name: "Tankitõrjerühm",
+    strength: "Umbes 25",
+    commander: "Leytenant",
+    summary:
+      "Kuulub BTR-idel olevatele pataljonidele, kus veduki raskekuulipilduja soomukiga hakkama ei saa. BMP-pataljonid saavad ilma, sest BMP kahur ja tema oma rakett juba saavad.",
+    composition: [
+      "Tankitõrjeraketijagu Korneti või Metise heitjatega",
+      "RPG-7 jagu mõnes koosseisus",
+    ],
+    doctrineNote:
+      "Tema olemasolu on usaldusväärne märk pataljoni kohta: eraldi tankitõrjerühm tähendab tavaliselt, et pataljon on BTR-idel, mitte BMP-del.",
+  },
+  "battalion-recon-platoon": {
+    name: "Luurerühm",
+    strength: "Umbes 20",
+    commander: "Leytenant",
+    summary:
+      "Pataljoniülema enda silmad, mis töötavad mõni kilomeeter kompaniidest ees, mitte sügaval.",
+    composition: [
+      "Kolm luurejagu BMP-del või BRDM-idel",
+      "Väike droonielement enamikus pataljonides alates 2022. aastast",
+    ],
+    doctrineNote:
+      "Tema ettekanne jõuab pataljoni enda miinipildujateni enne kõiki teisi. Pataljon mis on selle rühma kaotanud, on pime just sellel kaugusel mis tema lahingu otsustab.",
+  },
+  "battalion-signal-platoon": {
+    name: "Siderühm",
+    strength: "Umbes 20",
+    commander: "Leytenant",
+    summary: "Pataljoni juhtimispunkt ja raadiovõrgud kompaniideni.",
+    composition: ["Juhtimispunkti jagu", "Raadiojagu", "Kaabli- ja käskjalajagu"],
+    doctrineNote:
+      "Pataljoni juhtimismasinal on rohkem antenne kui millelgi muul kolonnis. Just see teeb ta äratuntavaks ning teeb temast esimese pihta lastava.",
+  },
+  "battalion-engineer-platoon": {
+    name: "Pioneerirühm",
+    strength: "Umbes 22",
+    commander: "Leytenant",
+    summary:
+      "Kiirtakistused, miinide kõrvaldamine ja väliskindlustamine pataljoni jaoks, ilma brigaadi pioneere ootamata.",
+    composition: ["Kaks sapöörijagu", "Jagu pioneeriluuremasinaga"],
+    doctrineNote:
+      "See rühm kaevab pataljoni sisse. Kui kiiresti Vene pataljon raskesti nihutatavaks muutub, sõltub peamiselt temast ja teda tugevdavatest brigaadi pioneeridest.",
+  },
+  "battalion-mto-platoon": {
+    name: "Materiaal-tehnilise toetuse rühm",
+    strength: "Umbes 30",
+    commander: "Leytenant või Starshiy leytenant",
+    summary: "Kütus, laskemoon ja toit pataljonile ning varustusahela viimane lüli kompaniidesse.",
+    composition: ["Transpordijagu", "Hooldusjagu", "Toitlustusjagu"],
+    doctrineNote:
+      "Tema veoautod peavad kompaniideni jõudma ja just selle on droonide tapatsoon kõige raskemaks teinud. See surve, mitte veoautode puudus, on põhjus miks sellel tasandil on ilmunud väikesed vähese jäljega masinad.",
+  },
+  "battalion-medical-post": {
+    name: "Pataljoni meditsiinipunkt",
+    strength: "Umbes kaheksa",
+    commander: "Pataljoni meditsiiniohvitser",
+    summary:
+      "Esmaabi ja triaaž pataljonis ning punkt kuhu haavatud tuuakse enne kui brigaadi meditsiinikompanii nad üle võtab.",
+    composition: [
+      "Pataljoni meditsiiniohvitser ja sanitarid",
+      "Soomustatud kiirabimasin või mis tahes saadaolev sõiduk",
+    ],
+    doctrineNote:
+      "Punkt püsib kompaniide taga lähedal, sest kaevikust väljakandmine on piirav samm. Ta liigub koos nendega ning on harva rohkem kui paar kilomeetrit tagapool.",
+  },
+  "battalion-ad-section": {
+    name: "Õhutõrjejagu",
+    strength: "Umbes üheksa",
+    commander: "Serzhant",
+    summary:
+      "Õlalt lastavad raketid pataljoni tasandil kopterite ja madalal lendavate lennukite vastu, nüüd peamiselt droonide poole suunatud.",
+    composition: ["Kolm õlalt lastava raketi meeskonda Igla või Verbaga"],
+    doctrineNote:
+      "Rakett on ehitatud kopteri mootorit jälitama ning väikese elektridrooniga saab ta halvasti hakkama. Seepärast on pataljoni õhutõrje droonide vastu praktikas langenud kuulipildujatele ja segajatele.",
+  },
+  "company-mg-platoon": {
+    name: "Kuulipildujarühm",
+    strength: "Umbes 26",
+    commander: "Leytenant",
+    summary:
+      "Kuulub BTR-kompaniidele, kus vedukite oma tulest ei piisa kaitsja allasurumiseks. Kuus PKM-i või Pechenegi.",
+    composition: ["Kolm kuulipildujajagu kahe relvaga"],
+    doctrineNote:
+      "Tema ülesanne on hoida kaitsja pea all need paarsada meetrit mille laskurid lagedal veedavad, mis on hetk kus BTR-kompanii on kõige avatum.",
+  },
+  "company-antitank-squad": {
+    name: "Tankitõrjejagu",
+    strength: "Umbes üheksa",
+    commander: "Serzhant",
+    summary:
+      "Kolm Metise või Fagoti heitjat BTR-kompaniis, mis annavad kompaniiülemale vastuse soomukitele mida ta muidu kahjustada ei suudaks.",
+    composition: ["Kolm tankitõrjeraketimeeskonda"],
+    doctrineNote:
+      "BMP-kompaniil vastet ei ole, sest igal tema vedukil on juba rakett. See jagu on järjekordne märk, et kompanii on BTR-idel.",
+  },
 };

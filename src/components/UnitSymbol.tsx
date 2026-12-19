@@ -167,6 +167,25 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
           <circle cx={CX} cy={CY} r={3.5} fill="currentColor" />
         </>
       );
+    // Geometry taken from the APP-6 files on Wikimedia Commons rather than
+    // guessed: the anti-tank chevron spans the full icon box, the medical
+    // cross fills it, and maintenance is a half-ring opening left on a shaft.
+    case "antitank":
+      return <path d={`M${L} ${B} L${CX} ${T} L${R} ${B}`} />;
+    case "medical":
+      return (
+        <>
+          <line x1={L} y1={CY} x2={R} y2={CY} />
+          <line x1={CX} y1={T} x2={CX} y2={B} />
+        </>
+      );
+    case "maintenance":
+      return (
+        <>
+          <path d={`M${L + 8} ${CY - 10} A 10 10 0 0 1 ${L + 8} ${CY + 10}`} />
+          <line x1={L + 18} y1={CY} x2={R - 2} y2={CY} />
+        </>
+      );
     case "logistics":
       return (
         <>

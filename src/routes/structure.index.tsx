@@ -65,13 +65,17 @@ function StructureIndex() {
             </ul>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild>
               <Link to="/structure/$node" params={{ node: ROOT_SLUG }}>
                 {t("structure.open")}
               </Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link to="/drill/orbat">{t("orbat.cta")}</Link>
+            </Button>
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">{t("orbat.ctaHint")}</p>
         </div>
       </section>
 

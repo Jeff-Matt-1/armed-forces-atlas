@@ -549,4 +549,448 @@ export const groundFormations: Formation[] = [
       "The battalion's product goes to the artillery before it goes to the manoeuvre commander. Understanding that ordering explains why reconnaissance units are resourced far better than the number of their vehicles suggests.",
     sort: 41,
   },
+
+  {
+    slug: "antitank-battalion",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Antitank Battalion",
+    aka: "Protivotankovyy divizion (ptdn)",
+    category: "podrazdeleniye",
+    echelon: "battalion",
+    icon: "antitank",
+    strength: "About 200",
+    commander: "Mayor or Podpolkovnik",
+    summary:
+      "The brigade's answer to armour it does not want to spend its own tanks on. Two batteries of guided missiles, held as a reserve under the brigade commander's hand rather than parcelled out among the motor rifle battalions.",
+    composition: [
+      "Two antitank missile batteries with Kornet-S or Shturm-S",
+      "A command platoon and a supply platoon",
+    ],
+    equipment: ["kornet", "shturm-s", "khrizantema-s"],
+    doctrineNote:
+      "It is committed whole, down a route the brigade's engineers have already reconnoitred. That preparation is what lets it reach a threatened flank before the armour arrives rather than after.",
+    sort: 42,
+  },
+
+  {
+    slug: "engineer-sapper-battalion",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Engineer-Sapper Battalion",
+    aka: "Inzhenerno-sapernyy batalon (isb)",
+    category: "podrazdeleniye",
+    echelon: "battalion",
+    icon: "engineer",
+    strength: "About 300",
+    commander: "Podpolkovnik",
+    summary:
+      "Mobility for the brigade's own advance and immobility for the enemy's. It breaches, bridges and mines, and in a defence its mining plan is drawn before the fire plan.",
+    composition: [
+      "An engineer-sapper company",
+      "A pontoon or bridging company",
+      "An obstacle-clearing company with mine-clearing vehicles",
+      "Technical and supply platoons",
+    ],
+    equipment: ["imr-3m", "ur-77", "pmp", "mt-55", "tmm-3"],
+    doctrineNote:
+      "Russian defence is built on obstacles the attacker must breach under observed fire, so this battalion decides where the fight happens. Its mine-laying rate, not the infantry's digging, sets how fast a position can be made solid.",
+    sort: 43,
+  },
+
+  {
+    slug: "brigade-signal-battalion",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Signal Battalion",
+    aka: "Batalon svyazi (bs)",
+    category: "podrazdeleniye",
+    echelon: "battalion",
+    icon: "signal",
+    strength: "About 250",
+    commander: "Podpolkovnik",
+    summary:
+      "The brigade's command posts and the links between them. It builds the main, alternate and rear posts and keeps them talking while they displace.",
+    composition: [
+      "A command post company",
+      "A radio relay and cable company",
+      "A communications security section",
+    ],
+    equipment: ["r-142n", "r-145bm", "r-149ma1"],
+    doctrineNote:
+      "A brigade commands from vehicles, not buildings, and this battalion owns most of those vehicles. Finding the antenna cluster is the quickest way to find the commander.",
+    sort: 44,
+  },
+
+  {
+    slug: "brigade-ew-company",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Electronic Warfare Company",
+    aka: "Rota REB",
+    category: "podrazdeleniye",
+    echelon: "company",
+    icon: "ew",
+    strength: "About 80",
+    commander: "Kapitan or Mayor",
+    summary:
+      "Jamming and direction-finding under the brigade's own hand, separate from the heavier electronic warfare units held at district level. Its work is against drone control links and tactical radios.",
+    composition: [
+      "A jamming platoon against tactical radio and drone links",
+      "A direction-finding platoon",
+      "A technical support section",
+    ],
+    equipment: ["rb-531b-infauna", "r-330zh-zhitel", "borisoglebsk-2"],
+    doctrineNote:
+      "Jamming announces its own position to anyone listening, so the company works in bursts from positions it then leaves. A jammer that transmits continuously is an artillery target.",
+    sort: 45,
+  },
+
+  {
+    slug: "brigade-nbc-company",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "NBC Protection Company",
+    aka: "Rota RKhB zashchity",
+    category: "podrazdeleniye",
+    echelon: "company",
+    icon: "nbc",
+    strength: "About 90",
+    commander: "Kapitan",
+    summary:
+      "Survey of contaminated ground, decontamination of men and vehicles, and smoke. Of the three tasks it is the smoke that is used.",
+    composition: ["An NBC reconnaissance platoon", "A decontamination platoon", "A smoke platoon"],
+    equipment: ["rkhm-6"],
+    doctrineNote:
+      "Smoke is treated as a manoeuvre resource rather than a last resort. An attack that must cross open ground is normally preceded by a screen laid by this company, which makes its vehicles a reliable warning that the assault is coming.",
+    sort: 46,
+  },
+
+  {
+    slug: "sniper-company",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Sniper Company",
+    aka: "Snayperskaya rota",
+    category: "podrazdeleniye",
+    echelon: "company",
+    icon: "infantry",
+    strength: "About 60",
+    commander: "Kapitan",
+    summary:
+      "A brigade pool of trained marksmen, raised after 2010 and employed in pairs or small groups rather than as a company.",
+    composition: [
+      "Three sniper platoons, employed as pairs",
+      "An observation and a supply section",
+    ],
+    equipment: [],
+    doctrineNote:
+      "It is held centrally so the commander can weight a sector with observation rather than with fire. Its real product is reporting: a pair that watches is worth more than one that shoots.",
+    sort: 47,
+  },
+
+  {
+    slug: "uav-company",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Unmanned Aircraft Company",
+    aka: "Rota BPLA",
+    category: "podrazdeleniye",
+    echelon: "company",
+    icon: "uav",
+    strength: "About 70",
+    commander: "Kapitan or Mayor",
+    summary:
+      "The brigade's own eyes beyond the forward line, and the sub-unit that has grown fastest since 2022. It flies reconnaissance drones for the guns and, increasingly, strike drones of its own.",
+    composition: [
+      "Reconnaissance drone platoons with the Orlan-10 and Eleron-3",
+      "A strike and loitering-munition element",
+      "Ground control and maintenance sections",
+    ],
+    equipment: ["orlan-10", "eleron-3", "lancet", "forpost"],
+    doctrineNote:
+      "This company closes the reconnaissance-fires loop inside the brigade: its drone finds the target and the brigade's own guns service it without asking anyone above. The time from sighting to first round is the measure of a brigade, and this company sets it.",
+    sort: 48,
+  },
+
+  {
+    slug: "mto-battalion",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Material-Technical Support Battalion",
+    aka: "Batalon materialno-tekhnicheskogo obespecheniya (bMTO)",
+    category: "podrazdeleniye",
+    echelon: "battalion",
+    icon: "logistics",
+    strength: "About 400",
+    commander: "Podpolkovnik",
+    summary:
+      "Fuel, ammunition, rations and transport for the whole brigade, pushed forward on wheels to the battalions.",
+    composition: [
+      "A motor transport company",
+      "A fuel and lubricants company",
+      "A supply and services company",
+      "Field bakery and bath-laundry elements",
+    ],
+    equipment: ["kamaz-5350", "ural-4320", "kamaz-4310"],
+    doctrineNote:
+      "A brigade's reach is this battalion's truck fleet. Russian planning assumes resupply over roughly a hundred kilometres from the railhead, and past that the brigade slows whatever its combat units can still do.",
+    sort: 49,
+  },
+
+  {
+    slug: "repair-battalion",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Repair Battalion",
+    aka: "Remontno-vosstanovitelnyy batalon (rvb)",
+    category: "podrazdeleniye",
+    echelon: "battalion",
+    icon: "maintenance",
+    strength: "About 200",
+    commander: "Podpolkovnik or Mayor",
+    summary:
+      "Recovery and repair short of a depot: it drags back what can be towed and fixes what can be fixed in a field park.",
+    composition: [
+      "An armoured vehicle repair company",
+      "A wheeled vehicle and artillery repair company",
+      "A recovery platoon with armoured recovery vehicles",
+    ],
+    equipment: ["brem-1"],
+    doctrineNote:
+      "Most Russian armoured losses are abandoned vehicles rather than destroyed ones, which makes the recovery platoon worth more than the repair shops behind it. A tank left on the field overnight is usually a tank lost.",
+    sort: 50,
+  },
+
+  {
+    slug: "brigade-medical-company",
+    parent: "motor-rifle-brigade",
+    kind: "echelon",
+    name: "Medical Company",
+    aka: "Meditsinskaya rota (medr)",
+    category: "podrazdeleniye",
+    echelon: "company",
+    icon: "medical",
+    strength: "About 60",
+    commander: "Mayor of medical service",
+    summary:
+      "Casualty collection and first surgical care, sitting between the battalion medical posts in front and the hospitals behind.",
+    composition: [
+      "A collection and triage platoon",
+      "A surgical element",
+      "An evacuation platoon with armoured and wheeled ambulances",
+    ],
+    equipment: ["linza", "mt-lb", "ulan-2"],
+    doctrineNote:
+      "Evacuation is the weak link rather than treatment. The drive back is now the dangerous part, which is why the first leg has increasingly fallen to small, low-signature vehicles instead of marked ambulances.",
+    sort: 51,
+  },
+
+  {
+    slug: "grenade-launcher-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Grenade Launcher Platoon",
+    aka: "Granatometnyy vzvod (gv)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "infantry",
+    strength: "About 26",
+    commander: "Leytenant",
+    summary:
+      "Six AGS-17 automatic grenade launchers: the battalion's own suppressive fire, sitting between its machine guns and its mortars.",
+    composition: ["Three sections of two AGS-17", "Carried on BTRs or MT-LBs"],
+    equipment: ["ags-17"],
+    doctrineNote:
+      "It covers the gap between direct fire and the mortar battery, putting plunging fire onto a trench that rifle fire cannot reach and mortars are too slow to walk onto.",
+    sort: 52,
+  },
+
+  {
+    slug: "battalion-antitank-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Antitank Platoon",
+    aka: "Protivotankovyy vzvod (ptv)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "antitank",
+    strength: "About 25",
+    commander: "Leytenant",
+    summary:
+      "Carried by BTR-mounted battalions, where the carrier's heavy machine gun cannot deal with armour. BMP battalions do without it, because the BMP's cannon and its own missile already can.",
+    composition: [
+      "An ATGM section with Kornet or Metis launchers",
+      "An RPG-7 section in some establishments",
+    ],
+    equipment: ["kornet", "rpg-7"],
+    doctrineNote:
+      "Its presence is a reliable tell about the battalion it belongs to: a dedicated antitank platoon usually means the battalion is on BTRs rather than BMPs.",
+    sort: 53,
+  },
+
+  {
+    slug: "battalion-recon-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Reconnaissance Platoon",
+    aka: "Razvedyvatelnyy vzvod (rv)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "recon",
+    strength: "About 20",
+    commander: "Leytenant",
+    summary:
+      "The battalion commander's own eyes, working a few kilometres ahead of his companies rather than deep.",
+    composition: [
+      "Three reconnaissance squads on BMPs or BRDMs",
+      "A small drone element in most battalions since 2022",
+    ],
+    equipment: ["brdm-2", "brm-1k", "orlan-10"],
+    doctrineNote:
+      "Its reporting reaches the battalion's own mortars before it reaches anyone else. A battalion that has lost this platoon is blind at precisely the range that decides its fight.",
+    sort: 54,
+  },
+
+  {
+    slug: "battalion-signal-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Signal Platoon",
+    aka: "Vzvod svyazi (vs)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "signal",
+    strength: "About 20",
+    commander: "Leytenant",
+    summary: "The battalion command post and the radio nets down to the companies.",
+    composition: ["A command post section", "A radio section", "A cable and messenger section"],
+    equipment: ["r-142n", "bmp-1ksh"],
+    doctrineNote:
+      "The battalion command vehicle carries more antennas than anything else in the column. That is what makes it identifiable, and what makes it the first thing shot at.",
+    sort: 55,
+  },
+
+  {
+    slug: "battalion-engineer-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Engineer Platoon",
+    aka: "Inzhenerno-sapernyy vzvod (isv)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "engineer",
+    strength: "About 22",
+    commander: "Leytenant",
+    summary:
+      "Hasty obstacles, mine clearing and field fortification for the battalion, without waiting on the brigade's engineers.",
+    composition: ["Two sapper sections", "A section with an engineer reconnaissance vehicle"],
+    equipment: ["irm"],
+    doctrineNote:
+      "This platoon digs the battalion in. How quickly a Russian battalion becomes hard to shift is mostly a function of it and of the brigade engineers reinforcing it.",
+    sort: 56,
+  },
+
+  {
+    slug: "battalion-mto-platoon",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "MTO Platoon",
+    aka: "Vzvod materialno-tekhnicheskogo obespecheniya",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "logistics",
+    strength: "About 30",
+    commander: "Leytenant or Starshiy leytenant",
+    summary:
+      "Fuel, ammunition and rations for the battalion, and the last leg of the supply chain into the companies.",
+    composition: ["A transport section", "A maintenance section", "A catering section"],
+    equipment: ["ural-4320", "kamaz-5350"],
+    doctrineNote:
+      "Its trucks have to reach the companies, which is the task the drone kill-zone has made hardest. That pressure, not any shortage of lorries, is why small low-signature vehicles have appeared at this level.",
+    sort: 57,
+  },
+
+  {
+    slug: "battalion-medical-post",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Battalion Medical Post",
+    aka: "Meditsinskiy punkt batalona (MPB)",
+    category: "podrazdeleniye",
+    echelon: "squad",
+    icon: "medical",
+    strength: "About eight",
+    commander: "Battalion medical officer",
+    summary:
+      "First aid and triage for the battalion, and the point casualties are carried back to before the brigade's medical company takes them on.",
+    composition: [
+      "A battalion medical officer and orderlies",
+      "An armoured ambulance, or whatever vehicle is available",
+    ],
+    equipment: ["mt-lb", "ulan-2"],
+    doctrineNote:
+      "The post stays close behind the companies because the carry out of the trench is the limiting step. It moves when they move and is rarely more than a few kilometres back.",
+    sort: 58,
+  },
+
+  {
+    slug: "battalion-ad-section",
+    parent: "motor-rifle-battalion",
+    kind: "echelon",
+    name: "Air Defence Section",
+    aka: "Zenitnoye otdeleniye",
+    category: "podrazdeleniye",
+    echelon: "squad",
+    icon: "air-defence",
+    strength: "About nine",
+    commander: "Serzhant",
+    summary:
+      "Shoulder-launched missiles held at battalion level against helicopters and low aircraft, and now pointed mostly at drones.",
+    composition: ["Three MANPADS teams with the Igla or Verba"],
+    equipment: [],
+    doctrineNote:
+      "The missile is built to chase a helicopter's engine and copes badly with a small electric drone, which is why battalion air defence against drones has in practice fallen to machine guns and jammers instead.",
+    sort: 59,
+  },
+
+  {
+    slug: "company-mg-platoon",
+    parent: "motor-rifle-company",
+    kind: "echelon",
+    name: "Machine Gun Platoon",
+    aka: "Pulemetnyy vzvod (pv)",
+    category: "podrazdeleniye",
+    echelon: "platoon",
+    icon: "infantry",
+    strength: "About 26",
+    commander: "Leytenant",
+    summary:
+      "Carried by BTR companies, where the carriers' own fire is not enough to pin a defender. Six PKM or Pecheneg guns.",
+    composition: ["Three machine gun sections of two guns"],
+    equipment: ["pkp-pecheneg", "kord"],
+    doctrineNote:
+      "Its task is to hold a defender's head down for the few hundred metres the riflemen spend in the open, which is the moment a BTR company is most exposed.",
+    sort: 60,
+  },
+
+  {
+    slug: "company-antitank-squad",
+    parent: "motor-rifle-company",
+    kind: "echelon",
+    name: "Antitank Squad",
+    aka: "Protivotankovoye otdeleniye",
+    category: "podrazdeleniye",
+    echelon: "squad",
+    icon: "antitank",
+    strength: "About nine",
+    commander: "Serzhant",
+    summary:
+      "Three Metis or Fagot launchers in a BTR company, giving the company commander an answer to armour he could not otherwise hurt.",
+    composition: ["Three ATGM teams"],
+    equipment: ["rpg-7"],
+    doctrineNote:
+      "A BMP company has no equivalent, because every one of its carriers already mounts a missile. The squad is another tell that the company is on BTRs.",
+    sort: 61,
+  },
 ];

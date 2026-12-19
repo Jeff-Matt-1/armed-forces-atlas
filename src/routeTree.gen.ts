@@ -19,6 +19,7 @@ import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as DrillFlashcardsRouteImport } from './routes/drill.flashcards'
+import { Route as DrillOrbatRouteImport } from './routes/drill.orbat'
 import { Route as DrillPhotoIdRouteImport } from './routes/drill.photo-id'
 import { Route as DrillStructureRouteImport } from './routes/drill.structure'
 import { Route as ExamBlockRouteImport } from './routes/exam.$block'
@@ -78,6 +79,11 @@ const DrillFlashcardsRoute = DrillFlashcardsRouteImport.update({
   path: '/drill/flashcards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DrillOrbatRoute = DrillOrbatRouteImport.update({
+  id: '/drill/orbat',
+  path: '/drill/orbat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DrillPhotoIdRoute = DrillPhotoIdRouteImport.update({
   id: '/drill/photo-id',
   path: '/drill/photo-id',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/drill/flashcards': typeof DrillFlashcardsRoute
+  '/drill/orbat': typeof DrillOrbatRoute
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/drill/flashcards': typeof DrillFlashcardsRoute
+  '/drill/orbat': typeof DrillOrbatRoute
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/drill/flashcards': typeof DrillFlashcardsRoute
+  '/drill/orbat': typeof DrillOrbatRoute
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/review'
     | '/drill/flashcards'
+    | '/drill/orbat'
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/review'
     | '/drill/flashcards'
+    | '/drill/orbat'
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/review'
     | '/drill/flashcards'
+    | '/drill/orbat'
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
@@ -254,6 +266,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewRoute: typeof ReviewRoute
   DrillFlashcardsRoute: typeof DrillFlashcardsRoute
+  DrillOrbatRoute: typeof DrillOrbatRoute
   DrillPhotoIdRoute: typeof DrillPhotoIdRoute
   DrillStructureRoute: typeof DrillStructureRoute
   ExamBlockRoute: typeof ExamBlockRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrillFlashcardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/drill/orbat': {
+      id: '/drill/orbat'
+      path: '/drill/orbat'
+      fullPath: '/drill/orbat'
+      preLoaderRoute: typeof DrillOrbatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/drill/photo-id': {
       id: '/drill/photo-id'
       path: '/drill/photo-id'
@@ -406,6 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewRoute: ReviewRoute,
   DrillFlashcardsRoute: DrillFlashcardsRoute,
+  DrillOrbatRoute: DrillOrbatRoute,
   DrillPhotoIdRoute: DrillPhotoIdRoute,
   DrillStructureRoute: DrillStructureRoute,
   ExamBlockRoute: ExamBlockRoute,

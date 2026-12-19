@@ -1,0 +1,282 @@
+import { useState } from "react";
+
+import { UnitSymbol } from "@/components/UnitSymbol";
+import { Button } from "@/components/ui/button";
+import { useLocale } from "@/i18n/LocaleProvider";
+import type { OrbatQuestion } from "@/lib/orbat";
+import { cn } from "@/lib/utils";
+
+type Verdict = "right" | "wrong";
+
+/** The dashed frame a missing unit leaves behind. */
+function Gap({ state }: { state: Verdict | null }) {
+  return (
+    <svg
+      viewBox="6 0 88 104"
+      width={56}
+      height={(56 * 104) / 88}
+      aria-hidden="true"
+      className={cn(
+        "shrink-0",
+        state === "right" && "text-emerald-400",
+        state === "wrong" && "text-red-400",
+        !state && "text-muted-foreground",
+      )}
+    >
+      <path
+        d="M12 62 L50 24 L88 62 L50 100 Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={4}
+        strokeDasharray="10 8"
+      />
+    </svg>
+  );
+}
+
+function Slot({
+  question,
+  placed,
+  verdict,
+}: {
+  question: Extract<OrbatQuestion, { kind: "missing-child" }>;
+  placed: string | null;
+  verdict: Verdict | null;
+}) {
+  const unit = placed ? question.options.find((o) => o.slug === placed) : undefined;
+  if (!unit) return <Gap state={null} />;
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 rounded-full",
+        // The answer lands, then either stays lit or is taken away again.
+        verdict === "right" && "afa-land shadow-[0_0_0_3px_rgba(52,211,153,0.5)]",
+        verdict === "wrong" && "afa-reject shadow-[0_0_0_3px_rgba(248,113,113,0.55)]",
+      )}
+    >
+      <UnitSymbol
+        icon={unit.icon}
+        echelon={unit.echelon}
+        size={56}
+        label={unit.name}
+        className={verdict === "right" ? "text-emerald-400" : "text-red-400"}
+      />
+    </span>
+  );
+}
+
+export function OrbatDrill({
+  questions,
+  onRestart,
+}: {
+  questions: OrbatQuestion[];
+  onRestart: () => void;
+}) {
+  const { t } = useLocale();
+  const [index, setIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [spent, setSpent] = useState<string[]>([]);
+
+  const question = questions[index];
+  if (!question) return null;
+  const done = index >= questions.length - 1 && verdict === "right";
+
+  const answerKey =
+    question.kind === "read-echelon" ? question.answer : (question.answer as { slug: string }).slug;
+
+  function choose(key: string) {
+    if (verdict === "right" || spent.includes(key)) return;
+    const right = key === answerKey;
+    setPicked(key);
+    setVerdict(right ? "right" : "wrong");
+    if (right) {
+      setScore((s) => s + (spent.length === 0 ? 1 : 0));
+      return;
+    }
+    // A wrong answer shows itself in place, then withdraws.
+    setSpent((s) => [...s, key]);
+    window.setTimeout(() => {
+      setPicked(null);
+      setVerdict(null);
+    }, 700);
+  }
+
+  function next() {
+    setIndex((i) => i + 1);
+    setPicked(null);
+    setVerdict(null);
+    setSpent([]);
+  }
+
+  const prompt =
+    question.kind === "missing-child"
+      ? t("orbat.promptMissing")
+      : question.kind === "name-unit"
+        ? t("orbat.promptName")
+        : t("orbat.promptEchelon");
+
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex items-baseline justify-between text-[11px] tracking-widest text-muted-foreground uppercase">
+        <span>
+          {index + 1} / {questions.length}
+        </span>
+        <span>
+          {t("orbat.score")} {score}
+        </span>
+      </div>
+
+      <p className="mt-3 text-lg font-semibold">{prompt}</p>
+
+      {question.kind === "missing-child" ? (
+        <>
+          <p className="mt-1 text-sm text-muted-foreground">{question.parent.name}</p>
+          <div className="mt-4 border border-border bg-card p-4">
+            <div className="flex justify-center">
+              <UnitSymbol
+                icon={question.parent.icon}
+                echelon={question.parent.echelon}
+                size={64}
+                label={question.parent.name}
+              />
+            </div>
+            <div className="mx-auto mt-2 h-5 w-px bg-border" />
+            <div className="flex flex-wrap items-start justify-center gap-x-2 gap-y-4 border-t border-border pt-4">
+              {Array.from({ length: question.shown.length + 1 }, (_, i) => {
+                if (i === question.gapIndex) {
+                  return (
+                    <span key="gap" className="flex w-20 flex-col items-center gap-1">
+                      <Slot question={question} placed={picked} verdict={verdict} />
+                      <span className="text-center text-[10px] leading-tight break-words hyphens-auto text-muted-foreground">
+                        {verdict === "right"
+                          ? question.answer.name
+                          : /* keep the gap unnamed, or it answers itself */ "—"}
+                      </span>
+                    </span>
+                  );
+                }
+                const child = question.shown[i > question.gapIndex ? i - 1 : i]!;
+                return (
+                  <span key={child.slug} className="flex w-20 flex-col items-center gap-1">
+                    <UnitSymbol
+                      icon={child.icon}
+                      echelon={child.echelon}
+                      size={56}
+                      label={child.name}
+                      className="text-muted-foreground"
+                    />
+                    <span className="text-center text-[10px] leading-tight break-words hyphens-auto text-muted-foreground">
+                      {child.name}
+                    </span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="mt-4 flex justify-center border border-border bg-card p-6">
+          <UnitSymbol
+            icon={question.subject.icon}
+            echelon={question.subject.echelon}
+            size={104}
+            label={t("orbat.promptName")}
+          />
+        </div>
+      )}
+
+      <div
+        className={cn(
+          "mt-5 grid gap-2",
+          question.kind === "missing-child" ? "grid-cols-4" : "grid-cols-1 sm:grid-cols-2",
+        )}
+      >
+        {question.kind === "read-echelon"
+          ? question.options.map((code) => (
+              <OptionButton
+                key={code}
+                label={t(`echelon.${code}`)}
+                state={buttonState(code, picked, verdict, spent, answerKey)}
+                onClick={() => choose(code)}
+              />
+            ))
+          : question.options.map((option) => (
+              <OptionButton
+                key={option.slug}
+                label={question.kind === "missing-child" ? null : option.name}
+                symbol={question.kind === "missing-child" ? option : undefined}
+                state={buttonState(option.slug, picked, verdict, spent, answerKey)}
+                onClick={() => choose(option.slug)}
+              />
+            ))}
+      </div>
+
+      {verdict === "right" && (
+        <div className="mt-5 border-l-2 border-emerald-400 bg-card py-3 pl-4">
+          <p className="text-sm font-semibold text-emerald-400">{t("orbat.right")}</p>
+          {question.kind !== "read-echelon" && question.answer.summary && (
+            <p className="mt-1 text-sm text-muted-foreground">{question.answer.summary}</p>
+          )}
+        </div>
+      )}
+
+      <div className="mt-5 flex gap-2">
+        {verdict === "right" && !done && <Button onClick={next}>{t("orbat.next")}</Button>}
+        {done && <Button onClick={onRestart}>{t("orbat.again")}</Button>}
+      </div>
+    </div>
+  );
+}
+
+function buttonState(
+  key: string,
+  picked: string | null,
+  verdict: Verdict | null,
+  spent: string[],
+  answerKey: string,
+): "idle" | "right" | "wrong" | "done" {
+  if (verdict === "right" && key === answerKey) return "right";
+  if (verdict === "wrong" && key === picked) return "wrong";
+  if (spent.includes(key)) return "done";
+  return "idle";
+}
+
+function OptionButton({
+  label,
+  symbol,
+  state,
+  onClick,
+}: {
+  label: string | null;
+  symbol?: { icon: string | null; echelon: string | null; name: string } | undefined;
+  state: "idle" | "right" | "wrong" | "done";
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={state === "done" || state === "right"}
+      className={cn(
+        "flex min-h-14 items-center justify-center gap-2 border px-3 py-2 text-sm transition-colors",
+        state === "idle" && "border-border bg-card hover:border-primary hover:bg-secondary",
+        state === "right" && "border-emerald-400 bg-emerald-400/10 text-emerald-300",
+        state === "wrong" && "afa-shake border-red-400 bg-red-400/10 text-red-300",
+        state === "done" && "border-border bg-card/40 text-muted-foreground opacity-45",
+      )}
+    >
+      {symbol ? (
+        <UnitSymbol
+          icon={symbol.icon as never}
+          echelon={symbol.echelon as never}
+          size={46}
+          label={symbol.name}
+        />
+      ) : (
+        label
+      )}
+    </button>
+  );
+}
