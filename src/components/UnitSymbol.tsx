@@ -84,12 +84,25 @@ function Amplifier({ echelon }: { echelon: EchelonCode }) {
   );
 }
 
-const CROSSED_LINES = (
-  <>
-    <line x1={L} y1={T} x2={R} y2={B} />
-    <line x1={R} y1={T} x2={L} y2={B} />
-  </>
-);
+/**
+ * The infantry cross, in a box of its own.
+ *
+ * Airborne and air assault put a modifier above the cross, and a diamond is
+ * widest at its waist: a modifier drawn at full icon width breaks out through
+ * the upper edges. Both therefore draw a shorter cross and keep the canopy or
+ * the rotor inside the frame above it, which is how APP-6 and MIL-STD-2525
+ * place them.
+ */
+function crossedLines(l: number, r: number, t: number, b: number) {
+  return (
+    <>
+      <line x1={l} y1={t} x2={r} y2={b} />
+      <line x1={r} y1={t} x2={l} y2={b} />
+    </>
+  );
+}
+
+const CROSSED_LINES = crossedLines(L, R, T, B);
 
 const ARMOUR_OVAL = <rect x={L + 2} y={T + 4} width={R - L - 4} height={B - T - 8} rx={10} />;
 
@@ -112,8 +125,8 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
     case "rocket-artillery":
       return (
         <>
-          <circle cx={CX} cy={CY + 4} r={8} fill="currentColor" />
-          <path d={`M${CX - 9} ${T + 6} L${CX} ${T - 2} L${CX + 9} ${T + 6}`} />
+          <circle cx={CX} cy={CY + 5} r={7.5} fill="currentColor" />
+          <path d={`M${CX - 9} ${T + 9} L${CX} ${T + 2} L${CX + 9} ${T + 9}`} />
         </>
       );
     case "air-defence":
@@ -121,12 +134,9 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
     case "recon":
       return <line x1={L} y1={B} x2={R} y2={T} />;
     case "engineer":
-      return (
-        <>
-          <path d={`M${L + 2} ${B} V ${T + 8} H ${R - 2} V ${B}`} />
-          <line x1={CX} y1={T + 8} x2={CX} y2={B - 8} />
-        </>
-      );
+      // An open-bottomed box, and nothing inside it: the centre stem this
+      // used to carry is not part of the engineer symbol.
+      return <path d={`M${L + 2} ${B} V ${T + 8} H ${R - 2} V ${B}`} />;
     case "signal":
       return (
         <>
@@ -161,22 +171,31 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
     case "airborne":
       return (
         <>
-          {CROSSED_LINES}
-          <path d={`M${L + 3} ${T - 2} A 17 13 0 0 1 ${R - 3} ${T - 2}`} />
+          {crossedLines(L + 2, R - 2, T + 8, B)}
+          <path d={`M${CX - 14} ${T + 6} A 14 9 0 0 1 ${CX + 14} ${T + 6}`} />
         </>
       );
     case "air-assault":
       return (
         <>
-          {CROSSED_LINES}
-          <line x1={L - 1} y1={T - 4} x2={R + 1} y2={T - 4} />
-          <path d={`M${L + 4} ${T - 4} A 12 7 0 0 1 ${CX} ${T - 4}`} />
-          <path d={`M${CX} ${T - 4} A 12 7 0 0 1 ${R - 4} ${T - 4}`} />
+          {crossedLines(L + 2, R - 2, T + 8, B)}
+          {/*
+            The rotor is two semicircles on a bar. Drawn thinner than the icon
+            it sits above: at the main stroke width the arcs close up against
+            the bar and read as two solid blobs rather than blades.
+          */}
+          <g strokeWidth={2.4}>
+            <line x1={CX - 14} y1={T + 4} x2={CX + 14} y2={T + 4} />
+            <path d={`M${CX - 14} ${T + 4} A 7 7 0 0 1 ${CX} ${T + 4}`} />
+            <path d={`M${CX} ${T + 4} A 7 7 0 0 1 ${CX + 14} ${T + 4}`} />
+          </g>
         </>
       );
     case "aviation":
       return (
-        <path d={`M${CX} ${T - 2} Q ${L} ${CY} ${CX} ${B + 2} Q ${R} ${CY} ${CX} ${T - 2} Z`} />
+        <path
+          d={`M${CX} ${T - 2} Q ${L - 10} ${CY} ${CX} ${B + 2} Q ${R + 10} ${CY} ${CX} ${T - 2} Z`}
+        />
       );
     case "naval":
       return (
