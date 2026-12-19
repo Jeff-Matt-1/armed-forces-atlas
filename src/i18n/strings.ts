@@ -336,6 +336,10 @@ const en = {
   "about.doctrineIntro": "Doctrinal framing follows Lester W. Grau and Charles K. Bartles,",
   "about.doctrineRest":
     "(Foreign Military Studies Office), a publicly released study. Where an entry carries an employment note, that note reflects the framing in that work: the Russian force is fires-centric, and equipment is best understood by the role it plays inside an artillery-led battle.",
+  "about.structureIntro":
+    "The force-structure section draws on the same authors' two volumes: the 2017 study above for the Ground Forces, and for the Airborne Troops their",
+  "about.structureRest":
+    "(Akademia Wojsk L\u0105dowych, 2026), whose information is current to the end of 2024. Facts are taken from both; the wording is this site's own. Current orders of battle, district boundaries and newly raised branches are checked against open reporting, because they change faster than any book.",
   "about.photographs":
     "Photographs come from Wikimedia Commons and are reproduced here under their original licences, with the author and licence shown on each card and linked back to the Commons file page. Copies are served from this site rather than hotlinked, and are resized for web delivery; no other alteration is made.",
   "about.placements":
@@ -438,6 +442,56 @@ const en = {
   "class.unclaimed": "free",
   "class.syncNote":
     "Numbers reach the roster when a trainee's device has a connection. A seat that has been studying with no connection shows its study day and how old the data is.",
+
+  // Force structure
+  "nav.structure": "Structure",
+  "structure.eyebrow": "Force structure",
+  "structure.title": "The Russian force, top down",
+  "structure.intro":
+    "Start at the Armed Forces and work downwards: what the whole is made of, what each service and arm is made of, and then the ground chain of command one echelon at a time until it reaches the eight men in a single vehicle.",
+  "structure.overviewHint":
+    "Every level carries its unit symbol: the frame says whose it is, the icon says what arm, and the marks above say how big.",
+  "structure.open": "Open the Armed Forces",
+  "structure.partOf": "Part of",
+  "structure.subordinate": "What it is made of",
+  "structure.branches": "Arms and services in it",
+  "structure.related": "Related formations",
+  "structure.strength": "Strength",
+  "structure.commander": "Commanded by",
+  "structure.classification": "Russian classification",
+  "structure.composition": "Contains",
+  "structure.equipment": "Equipment fielded here",
+  "structure.doctrineNote": "Doctrinal note",
+  "structure.symbol": "Unit symbol",
+  "structure.legend": "Reading the symbol",
+  "structure.legendFrame":
+    "The diamond frame marks a hostile unit, which is how this material is drawn.",
+  "structure.legendIcon":
+    "The icon inside names the arm: a crossed oval is mounted infantry, a plain oval is armour, a filled dot is artillery.",
+  "structure.legendEchelon":
+    "The marks above give the size: dots count squads and platoons, bars count companies to regiments, crosses count brigades to fronts.",
+  "structure.below": "Below this level",
+  "structure.levels": "{count} formations below this one",
+  "structure.noChildren": "The bottom of this branch.",
+  "structure.backToTop": "Back to the top of the structure",
+  "category.obyedineniye": "Operational formation (obyedineniye)",
+  "category.soyedineniye": "Formation (soyedineniye)",
+  "category.chast": "Unit (chast)",
+  "category.podrazdeleniye": "Subunit (podrazdeleniye)",
+  "echelon.squad": "Squad",
+  "echelon.platoon": "Platoon",
+  "echelon.company": "Company",
+  "echelon.battalion": "Battalion",
+  "echelon.regiment": "Regiment",
+  "echelon.brigade": "Brigade",
+  "echelon.division": "Division",
+  "echelon.corps": "Corps",
+  "echelon.army": "Army",
+  "echelon.front": "Front",
+  "home.openStructure": "Open the structure →",
+  "home.modeStructureTree": "Force structure",
+  "home.modeStructureTreeBody":
+    "The whole force from the top down to a single squad, with the unit symbol at every level.",
 
   // Misc
   "common.notFound": "Not found",
@@ -777,6 +831,10 @@ const et: Record<StringKey, string> = {
   "about.doctrineIntro": "Doktriini raamistik järgib Lester W. Grau ja Charles K. Bartlesi teost",
   "about.doctrineRest":
     "(Foreign Military Studies Office), mis on avalikult välja antud uurimus. Kui kirje juures on kasutusmärkus, peegeldab see selle töö raamistikku: Vene relvajõud on tulekesksed ja tehnikat mõistab kõige paremini selle rolli kaudu suurtükiväekeskses lahingus.",
+  "about.structureIntro":
+    "J\u00f5ustruktuuri osa tugineb samade autorite kahele k\u00f6itele: eespool nimetatud 2017. aasta uurimusele maav\u00e4e osas ning \u00f5hudessantv\u00e4e osas nende teosele",
+  "about.structureRest":
+    "(Akademia Wojsk L\u0105dowych, 2026), mille andmed ulatuvad 2024. aasta l\u00f5puni. Faktid on v\u00f5etud m\u00f5lemast, s\u00f5nastus on selle saidi oma. Praegused lahingukoosseisud, ringkonnapiirid ja \u00e4sja loodud relvaliigid on kontrollitud avalike allikate vastu, sest need muutuvad kiiremini kui \u00fckski raamat.",
   "about.photographs":
     "Fotod pärinevad Wikimedia Commonsist ja on siin taasesitatud nende algsete litsentside alusel; autor ja litsents on näidatud igal kaardil ning viidatud tagasi Commonsi faililehele. Koopiaid serveeritakse sellelt saidilt, mitte ei laadita mujalt ja need on veebi jaoks vähendatud; muid muudatusi ei tehta.",
   "about.placements":
@@ -880,6 +938,55 @@ const et: Record<StringKey, string> = {
   "class.unclaimed": "vaba",
   "class.syncNote":
     "Numbrid jõuavad nimekirja siis, kui õppuri seadmel on ühendus. Ilma ühenduseta õppinud koha juures on näha õppepäev ja andmete vanus.",
+
+  // Force structure
+  "nav.structure": "Struktuur",
+  "structure.eyebrow": "Jõustruktuur",
+  "structure.title": "Vene jõud ülalt alla",
+  "structure.intro":
+    "Alusta relvajõududest ja liigu allapoole: millest koosneb tervik, millest koosneb iga väeliik ja relvaliik ning seejärel maaväe käsuahel aste astme haaval kuni kaheksa meheni ühes lahingumasinas.",
+  "structure.overviewHint":
+    "Igal tasandil on oma üksuse sümbol: raam näitab kuuluvust, kujund relvaliiki ning märgid selle kohal suurust.",
+  "structure.open": "Ava relvajõud",
+  "structure.partOf": "Kuulub koosseisu",
+  "structure.subordinate": "Millest koosneb",
+  "structure.branches": "Väeliigid ja relvaliigid",
+  "structure.related": "Seotud moodustised",
+  "structure.strength": "Isikkoosseis",
+  "structure.commander": "Ülem",
+  "structure.classification": "Vene liigitus",
+  "structure.composition": "Koosseis",
+  "structure.equipment": "Siin kasutatav tehnika",
+  "structure.doctrineNote": "Doktrinaalne kommentaar",
+  "structure.symbol": "Üksuse sümbol",
+  "structure.legend": "Sümboli lugemine",
+  "structure.legendFrame": "Romb tähistab vastase üksust, nii on kogu see materjal joonistatud.",
+  "structure.legendIcon":
+    "Kujund raami sees näitab relvaliiki: ristiga ovaal on motolaskur, puhas ovaal on tank, täidetud punkt on suurtükivägi.",
+  "structure.legendEchelon":
+    "Märgid raami kohal näitavad suurust: punktid loevad jagusid ja rühmi, kriipsud kompaniidest rügementideni, ristid brigaadidest rinneteni.",
+  "structure.below": "Allpool seda tasandit",
+  "structure.levels": "{count} üksust allpool",
+  "structure.noChildren": "Selle haru madalaim tasand.",
+  "structure.backToTop": "Tagasi struktuuri algusesse",
+  "category.obyedineniye": "Operatiivkoondis (obyedineniye)",
+  "category.soyedineniye": "Väekoondis (soyedineniye)",
+  "category.chast": "Väeosa (chast)",
+  "category.podrazdeleniye": "Allüksus (podrazdeleniye)",
+  "echelon.squad": "Jagu",
+  "echelon.platoon": "Rühm",
+  "echelon.company": "Kompanii",
+  "echelon.battalion": "Pataljon",
+  "echelon.regiment": "Rügement",
+  "echelon.brigade": "Brigaad",
+  "echelon.division": "Diviis",
+  "echelon.corps": "Korpus",
+  "echelon.army": "Armee",
+  "echelon.front": "Rinne",
+  "home.openStructure": "Ava struktuur →",
+  "home.modeStructureTree": "Jõustruktuur",
+  "home.modeStructureTreeBody":
+    "Kogu jõustruktuur ülalt alla kuni ühe jaoni, igal tasandil oma üksuse sümbol.",
 
   // Misc
   "common.notFound": "Ei leitud",

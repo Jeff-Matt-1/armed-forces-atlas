@@ -12,6 +12,7 @@ import {
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/locales";
 import { translate, type StringKey } from "@/i18n/strings";
 import { setContentLocale } from "@/lib/content";
+import { setStructureLocale } from "@/lib/structure";
 
 const STORAGE_KEY = "afa:locale";
 
@@ -53,6 +54,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     if (applied === chosen) return;
     setContentLocale(chosen);
+    setStructureLocale(chosen);
     setApplied(chosen);
   }, [chosen, applied]);
 

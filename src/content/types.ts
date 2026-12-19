@@ -50,3 +50,79 @@ export type Item = {
   service: string | null;
   sort: number;
 };
+
+/**
+ * Where a thing sits in the Russian classification of echelons. The words are
+ * not interchangeable with the English ones: a Russian "unit" is a regiment or
+ * a separate battalion, a brigade is a "formation", and anything from battalion
+ * down is a "subunit" that cannot sustain itself alone.
+ */
+export type FormationCategory = "obyedineniye" | "soyedineniye" | "chast" | "podrazdeleniye";
+
+/** The amplifier drawn above a unit symbol, which is what states its size. */
+export type EchelonCode =
+  | "squad"
+  | "platoon"
+  | "company"
+  | "battalion"
+  | "regiment"
+  | "brigade"
+  | "division"
+  | "corps"
+  | "army"
+  | "front";
+
+/** The icon drawn inside the symbol frame, which is what states its arm. */
+export type UnitIcon =
+  | "infantry"
+  | "motor-rifle"
+  | "armour"
+  | "artillery"
+  | "rocket-artillery"
+  | "air-defence"
+  | "recon"
+  | "engineer"
+  | "signal"
+  | "ew"
+  | "nbc"
+  | "logistics"
+  | "submarine"
+  | "airborne"
+  | "air-assault"
+  | "aviation"
+  | "naval"
+  | "missile"
+  | "uav"
+  | "combined-arms"
+  | "headquarters";
+
+/**
+ * A node of the force-structure tree.
+ *
+ * Children are found by their `parent`, so the tree is declared once and read
+ * in both directions. `kind` splits a node's children into the two questions a
+ * reader asks at every level: what is this made of, and what arms serve in it.
+ * Mixing the two in one list is what makes most published orbats unreadable.
+ */
+export type Formation = {
+  slug: string;
+  parent: string | null;
+  kind: "echelon" | "branch" | "concept";
+  name: string;
+  /** The Russian name in English transliteration, with its abbreviation. */
+  aka: string | null;
+  category: FormationCategory | null;
+  echelon: EchelonCode | null;
+  icon: UnitIcon | null;
+  /** Personnel, as an order of magnitude rather than a table of organisation. */
+  strength: string | null;
+  /** The rank that normally holds the command. */
+  commander: string | null;
+  summary: string;
+  /** What it contains that is not itself a node — roles, attached subunits. */
+  composition: string[];
+  /** Slugs of recognition entries fielded here, which link back to their cards. */
+  equipment: string[];
+  doctrineNote: string | null;
+  sort: number;
+};

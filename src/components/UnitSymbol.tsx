@@ -1,0 +1,261 @@
+import type { ReactNode } from "react";
+
+import type { EchelonCode, UnitIcon } from "@/content/types";
+import { cn } from "@/lib/utils";
+
+/**
+ * A unit symbol in the APP-6 idiom: a frame saying whose it is, an icon inside
+ * saying what arm it belongs to, and an amplifier above saying how big it is.
+ *
+ * The frame is the hostile diamond throughout, because everything in this atlas
+ * is drawn from the other side's order of battle. That is also the shape the
+ * reader will meet on any map of this material, so learning it here is not
+ * wasted.
+ *
+ * Drawn rather than photographed: a symbol is a glyph with a definition, so
+ * there is nothing to credit and nothing to cache. It also means a formation
+ * card costs no image bytes, which matters for a trainer that works offline.
+ */
+
+const CX = 50;
+const CY = 56;
+const HALF_W = 44;
+const HALF_H = 32;
+
+/** The inscribed box the icons are drawn in. */
+const L = 30;
+const R = 70;
+const T = 42;
+const B = 70;
+
+const DOTS: Partial<Record<EchelonCode, number>> = { squad: 1, platoon: 3 };
+const BARS: Partial<Record<EchelonCode, number>> = { company: 1, battalion: 2, regiment: 3 };
+const CROSSES: Partial<Record<EchelonCode, number>> = {
+  brigade: 1,
+  division: 2,
+  corps: 3,
+  army: 4,
+  front: 5,
+};
+
+function Amplifier({ echelon }: { echelon: EchelonCode }) {
+  const dots = DOTS[echelon];
+  if (dots) {
+    const step = 11;
+    const start = CX - ((dots - 1) * step) / 2;
+    return (
+      <g fill="currentColor">
+        {Array.from({ length: dots }, (_, i) => (
+          <circle key={i} cx={start + i * step} cy={14} r={4} />
+        ))}
+      </g>
+    );
+  }
+
+  const bars = BARS[echelon];
+  if (bars) {
+    const step = 10;
+    const start = CX - ((bars - 1) * step) / 2;
+    return (
+      <g stroke="currentColor" strokeWidth={4} strokeLinecap="round">
+        {Array.from({ length: bars }, (_, i) => (
+          <line key={i} x1={start + i * step} y1={4} x2={start + i * step} y2={22} />
+        ))}
+      </g>
+    );
+  }
+
+  const crosses = CROSSES[echelon];
+  if (!crosses) return null;
+  const step = 15;
+  const start = CX - ((crosses - 1) * step) / 2;
+  return (
+    <g stroke="currentColor" strokeWidth={3.5} strokeLinecap="round">
+      {Array.from({ length: crosses }, (_, i) => {
+        const x = start + i * step;
+        return (
+          <g key={i}>
+            <line x1={x - 5} y1={4} x2={x + 5} y2={22} />
+            <line x1={x + 5} y1={4} x2={x - 5} y2={22} />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+const CROSSED_LINES = (
+  <>
+    <line x1={L} y1={T} x2={R} y2={B} />
+    <line x1={R} y1={T} x2={L} y2={B} />
+  </>
+);
+
+const ARMOUR_OVAL = <rect x={L + 2} y={T + 4} width={R - L - 4} height={B - T - 8} rx={10} />;
+
+function Icon({ icon }: { icon: UnitIcon }): ReactNode {
+  switch (icon) {
+    case "infantry":
+      return CROSSED_LINES;
+    case "armour":
+      return ARMOUR_OVAL;
+    case "motor-rifle":
+    case "combined-arms":
+      return (
+        <>
+          {ARMOUR_OVAL}
+          {CROSSED_LINES}
+        </>
+      );
+    case "artillery":
+      return <circle cx={CX} cy={CY} r={9} fill="currentColor" />;
+    case "rocket-artillery":
+      return (
+        <>
+          <circle cx={CX} cy={CY + 4} r={8} fill="currentColor" />
+          <path d={`M${CX - 9} ${T + 6} L${CX} ${T - 2} L${CX + 9} ${T + 6}`} />
+        </>
+      );
+    case "air-defence":
+      return <path d={`M${L} ${B - 2} A ${(R - L) / 2} ${B - T} 0 0 1 ${R} ${B - 2}`} />;
+    case "recon":
+      return <line x1={L} y1={B} x2={R} y2={T} />;
+    case "engineer":
+      return (
+        <>
+          <path d={`M${L + 2} ${B} V ${T + 8} H ${R - 2} V ${B}`} />
+          <line x1={CX} y1={T + 8} x2={CX} y2={B - 8} />
+        </>
+      );
+    case "signal":
+      return (
+        <>
+          <line x1={L + 6} y1={B} x2={L + 6} y2={T} />
+          <path d={`M${L + 6} ${T} L${R - 2} ${T + 8} L${L + 6} ${T + 16} Z`} />
+        </>
+      );
+    case "ew":
+      return (
+        <>
+          <line x1={CX} y1={B} x2={CX} y2={T + 2} />
+          <path d={`M${CX - 12} ${T + 14} A 14 14 0 0 1 ${CX - 12} ${B - 6}`} />
+          <path d={`M${CX + 12} ${T + 14} A 14 14 0 0 0 ${CX + 12} ${B - 6}`} />
+        </>
+      );
+    case "nbc":
+      return (
+        <>
+          <path
+            d={`M${CX} ${T} L${R - 4} ${CY - 7} L${R - 4} ${CY + 7} L${CX} ${B} L${L + 4} ${CY + 7} L${L + 4} ${CY - 7} Z`}
+          />
+          <circle cx={CX} cy={CY} r={3.5} fill="currentColor" />
+        </>
+      );
+    case "logistics":
+      return (
+        <>
+          <rect x={L + 4} y={T + 3} width={R - L - 8} height={B - T - 6} />
+          <line x1={L + 4} y1={CY} x2={R - 4} y2={CY} />
+        </>
+      );
+    case "airborne":
+      return (
+        <>
+          {CROSSED_LINES}
+          <path d={`M${L + 3} ${T - 2} A 17 13 0 0 1 ${R - 3} ${T - 2}`} />
+        </>
+      );
+    case "air-assault":
+      return (
+        <>
+          {CROSSED_LINES}
+          <line x1={L - 1} y1={T - 4} x2={R + 1} y2={T - 4} />
+          <path d={`M${L + 4} ${T - 4} A 12 7 0 0 1 ${CX} ${T - 4}`} />
+          <path d={`M${CX} ${T - 4} A 12 7 0 0 1 ${R - 4} ${T - 4}`} />
+        </>
+      );
+    case "aviation":
+      return (
+        <path d={`M${CX} ${T - 2} Q ${L} ${CY} ${CX} ${B + 2} Q ${R} ${CY} ${CX} ${T - 2} Z`} />
+      );
+    case "naval":
+      return (
+        <>
+          <line x1={CX} y1={T + 2} x2={CX} y2={B} />
+          <line x1={CX - 11} y1={T + 9} x2={CX + 11} y2={T + 9} />
+          <path d={`M${CX - 14} ${CY + 4} A 14 14 0 0 0 ${CX + 14} ${CY + 4}`} />
+        </>
+      );
+    case "submarine":
+      return (
+        <>
+          <path d={`M${CX - 16} ${CY} A 16 7 0 0 0 ${CX + 16} ${CY}`} />
+          <line x1={CX - 16} y1={CY} x2={CX + 16} y2={CY} />
+          <path d={`M${CX - 4} ${CY} L${CX - 4} ${CY - 9} L${CX + 4} ${CY - 9} L${CX + 4} ${CY}`} />
+        </>
+      );
+    case "missile":
+      return (
+        <>
+          <line x1={CX} y1={B} x2={CX} y2={T + 6} />
+          <path d={`M${CX - 9} ${T + 12} L${CX} ${T} L${CX + 9} ${T + 12}`} />
+        </>
+      );
+    case "uav":
+      return (
+        <>
+          <line x1={L + 2} y1={CY - 2} x2={R - 2} y2={CY - 2} />
+          <line x1={CX} y1={T + 2} x2={CX} y2={B - 2} />
+          <line x1={CX - 8} y1={B - 4} x2={CX + 8} y2={B - 4} />
+        </>
+      );
+    case "headquarters":
+      return (
+        <>
+          <line x1={L + 4} y1={B + 2} x2={L + 4} y2={T - 2} />
+          <path d={`M${L + 4} ${T - 2} H ${R} V ${CY} H ${L + 4}`} />
+        </>
+      );
+    default:
+      return null;
+  }
+}
+
+type Props = {
+  icon: UnitIcon | null;
+  echelon: EchelonCode | null;
+  /** Rendered width in pixels. The glyph keeps its own proportions. */
+  size?: number;
+  label?: string;
+  className?: string;
+};
+
+export function UnitSymbol({ icon, echelon, size = 72, label, className }: Props) {
+  if (!icon && !echelon) return null;
+  return (
+    <svg
+      viewBox="0 0 100 94"
+      width={size}
+      height={(size * 94) / 100}
+      role="img"
+      aria-label={label ?? "Unit symbol"}
+      className={cn("text-primary", className)}
+    >
+      {label && <title>{label}</title>}
+      {echelon && <Amplifier echelon={echelon} />}
+      <path
+        d={`M${CX - HALF_W} ${CY} L${CX} ${CY - HALF_H} L${CX + HALF_W} ${CY} L${CX} ${CY + HALF_H} Z`}
+        fill="currentColor"
+        fillOpacity={0.08}
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinejoin="round"
+      />
+      {icon && (
+        <g fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round">
+          <Icon icon={icon} />
+        </g>
+      )}
+    </svg>
+  );
+}

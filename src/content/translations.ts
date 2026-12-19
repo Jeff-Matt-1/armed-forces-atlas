@@ -1,5 +1,5 @@
 import { etTranslations } from "@/content/et";
-import type { Block, Item } from "@/content/types";
+import type { Block, Formation, Item } from "@/content/types";
 import type { Locale } from "@/i18n/locales";
 
 /**
@@ -31,12 +31,27 @@ export type ItemTranslation = {
   service?: string;
 };
 
+/**
+ * Force-structure nodes. Echelon, icon and the links to recognition entries
+ * are structure rather than language, so they are not listed here.
+ */
+export type FormationTranslation = {
+  name?: string;
+  aka?: string;
+  strength?: string;
+  commander?: string;
+  summary?: string;
+  composition?: string[];
+  doctrineNote?: string;
+};
+
 export type ContentTranslations = {
   blocks: Record<string, BlockTranslation>;
   items: Record<string, ItemTranslation>;
+  formations: Record<string, FormationTranslation>;
 };
 
-const EMPTY: ContentTranslations = { blocks: {}, items: {} };
+const EMPTY: ContentTranslations = { blocks: {}, items: {}, formations: {} };
 
 /**
  * Tables are imported as values rather than registered by a side-effecting
@@ -80,6 +95,22 @@ export function localiseItem(item: Item, locale: Locale): Item {
     doctrineNote: t.doctrineNote ?? item.doctrineNote,
     crew: t.crew ?? item.crew,
     service: t.service ?? item.service,
+  };
+}
+
+export function localiseFormation(formation: Formation, locale: Locale): Formation {
+  if (locale === "en") return formation;
+  const t = tableFor(locale).formations[formation.slug];
+  if (!t) return formation;
+  return {
+    ...formation,
+    name: t.name ?? formation.name,
+    aka: t.aka ?? formation.aka,
+    strength: t.strength ?? formation.strength,
+    commander: t.commander ?? formation.commander,
+    summary: t.summary ?? formation.summary,
+    composition: t.composition ?? formation.composition,
+    doctrineNote: t.doctrineNote ?? formation.doctrineNote,
   };
 }
 

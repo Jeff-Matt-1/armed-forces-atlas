@@ -23,6 +23,8 @@ import { Route as DrillPhotoIdRouteImport } from './routes/drill.photo-id'
 import { Route as DrillStructureRouteImport } from './routes/drill.structure'
 import { Route as ExamBlockRouteImport } from './routes/exam.$block'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as StructureIndexRouteImport } from './routes/structure.index'
+import { Route as StructureNodeRouteImport } from './routes/structure.$node'
 import { Route as LearnBlockIndexRouteImport } from './routes/learn.$block.index'
 import { Route as LearnBlockItemRouteImport } from './routes/learn.$block.$item'
 
@@ -96,6 +98,16 @@ const LearnIndexRoute = LearnIndexRouteImport.update({
   path: '/learn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StructureIndexRoute = StructureIndexRouteImport.update({
+  id: '/structure/',
+  path: '/structure/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StructureNodeRoute = StructureNodeRouteImport.update({
+  id: '/structure/$node',
+  path: '/structure/$node',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnBlockIndexRoute = LearnBlockIndexRouteImport.update({
   id: '/learn/$block/',
   path: '/learn/$block/',
@@ -121,7 +133,9 @@ export interface FileRoutesByFullPath {
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
+  '/structure/$node': typeof StructureNodeRoute
   '/learn/': typeof LearnIndexRoute
+  '/structure/': typeof StructureIndexRoute
   '/learn/$block/$item': typeof LearnBlockItemRoute
   '/learn/$block/': typeof LearnBlockIndexRoute
 }
@@ -139,7 +153,9 @@ export interface FileRoutesByTo {
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
+  '/structure/$node': typeof StructureNodeRoute
   '/learn': typeof LearnIndexRoute
+  '/structure': typeof StructureIndexRoute
   '/learn/$block/$item': typeof LearnBlockItemRoute
   '/learn/$block': typeof LearnBlockIndexRoute
 }
@@ -158,7 +174,9 @@ export interface FileRoutesById {
   '/drill/photo-id': typeof DrillPhotoIdRoute
   '/drill/structure': typeof DrillStructureRoute
   '/exam/$block': typeof ExamBlockRoute
+  '/structure/$node': typeof StructureNodeRoute
   '/learn/': typeof LearnIndexRoute
+  '/structure/': typeof StructureIndexRoute
   '/learn/$block/$item': typeof LearnBlockItemRoute
   '/learn/$block/': typeof LearnBlockIndexRoute
 }
@@ -178,7 +196,9 @@ export interface FileRouteTypes {
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
+    | '/structure/$node'
     | '/learn/'
+    | '/structure/'
     | '/learn/$block/$item'
     | '/learn/$block/'
   fileRoutesByTo: FileRoutesByTo
@@ -196,7 +216,9 @@ export interface FileRouteTypes {
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
+    | '/structure/$node'
     | '/learn'
+    | '/structure'
     | '/learn/$block/$item'
     | '/learn/$block'
   id:
@@ -214,7 +236,9 @@ export interface FileRouteTypes {
     | '/drill/photo-id'
     | '/drill/structure'
     | '/exam/$block'
+    | '/structure/$node'
     | '/learn/'
+    | '/structure/'
     | '/learn/$block/$item'
     | '/learn/$block/'
   fileRoutesById: FileRoutesById
@@ -233,7 +257,9 @@ export interface RootRouteChildren {
   DrillPhotoIdRoute: typeof DrillPhotoIdRoute
   DrillStructureRoute: typeof DrillStructureRoute
   ExamBlockRoute: typeof ExamBlockRoute
+  StructureNodeRoute: typeof StructureNodeRoute
   LearnIndexRoute: typeof LearnIndexRoute
+  StructureIndexRoute: typeof StructureIndexRoute
   LearnBlockItemRoute: typeof LearnBlockItemRoute
   LearnBlockIndexRoute: typeof LearnBlockIndexRoute
 }
@@ -338,6 +364,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/structure/': {
+      id: '/structure/'
+      path: '/structure'
+      fullPath: '/structure/'
+      preLoaderRoute: typeof StructureIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/structure/$node': {
+      id: '/structure/$node'
+      path: '/structure/$node'
+      fullPath: '/structure/$node'
+      preLoaderRoute: typeof StructureNodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/$block/': {
       id: '/learn/$block/'
       path: '/learn/$block'
@@ -369,7 +409,9 @@ const rootRouteChildren: RootRouteChildren = {
   DrillPhotoIdRoute: DrillPhotoIdRoute,
   DrillStructureRoute: DrillStructureRoute,
   ExamBlockRoute: ExamBlockRoute,
+  StructureNodeRoute: StructureNodeRoute,
   LearnIndexRoute: LearnIndexRoute,
+  StructureIndexRoute: StructureIndexRoute,
   LearnBlockItemRoute: LearnBlockItemRoute,
   LearnBlockIndexRoute: LearnBlockIndexRoute,
 }

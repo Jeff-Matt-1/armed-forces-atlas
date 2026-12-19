@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 
 const NAV = [
   { to: "/learn", label: "nav.blocks" },
+  { to: "/structure", label: "nav.structure" },
   { to: "/review", label: "nav.review" },
   { to: "/progress", label: "nav.progress" },
   { to: "/about", label: "nav.sources" },

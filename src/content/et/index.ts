@@ -17,6 +17,7 @@ import { etMissiles } from "@/content/et/items/missiles";
 import { etRadars } from "@/content/et/items/radars";
 import { etRanks } from "@/content/et/items/ranks";
 import { etRecon } from "@/content/et/items/recon";
+import { etFormations } from "@/content/et/structure";
 import { etSubmarines } from "@/content/et/items/submarines";
 import { etTanks } from "@/content/et/items/tanks";
 import { etTrucks } from "@/content/et/items/trucks";
@@ -33,6 +34,7 @@ import type { ContentTranslations } from "@/content/translations";
  */
 export const etTranslations: ContentTranslations = {
   blocks: etBlocks,
+  formations: etFormations,
   items: {
     ...etFoundations,
     ...etRanks,

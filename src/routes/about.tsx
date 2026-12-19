@@ -41,6 +41,14 @@ function About() {
           </em>{" "}
           {t("about.doctrineRest")}
         </p>
+        <p>
+          {t("about.structureIntro")}{" "}
+          <em>
+            The Russian Way of War II: History, Force Structure, and Tactics of the Russian Airborne
+            Troops
+          </em>{" "}
+          {t("about.structureRest")}
+        </p>
         <p>{t("about.photographs")}</p>
         <p>{t("about.placements")}</p>
       </div>

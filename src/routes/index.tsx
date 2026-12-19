@@ -91,7 +91,7 @@ function Home() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-px bg-border md:grid-cols-3">
+        <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
           <Mode
             to="/drill/flashcards"
             title={t("home.modeFlashcards")}
@@ -109,6 +109,12 @@ function Home() {
             title={t("home.modeStructure")}
             body={t("home.modeStructureBody")}
             cta={t("home.openDrill")}
+          />
+          <Mode
+            to="/structure"
+            title={t("home.modeStructureTree")}
+            body={t("home.modeStructureTreeBody")}
+            cta={t("home.openStructure")}
           />
         </div>
       </section>
