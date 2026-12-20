@@ -38,6 +38,7 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-hostile: var(--hostile);
   --color-plate: var(--plate);
   --color-plate-foreground: var(--plate-foreground);
   --color-border: var(--border);
@@ -79,6 +80,14 @@
   --destructive-foreground: oklch(0.98 0.005 264);
   --success: oklch(0.66 0.14 148);
   --success-foreground: oklch(0.16 0.01 148);
+  /*
+    The colour an APP-6 frame is drawn in when the unit is hostile, which
+    every unit in this atlas is. It was the amber accent, which said nothing;
+    red is what the standard means by that diamond. Kept a step below the
+    bright red the drill uses to reject an answer, so a symbol at rest and a
+    symbol being refused are not the same colour.
+  */
+  --hostile: oklch(0.645 0.18 25);
   --plate: oklch(0.301 0.01 264);
   --plate-foreground: oklch(0.86 0.008 264);
   --border: oklch(0.301 0.009 264);
@@ -118,6 +127,7 @@
   --destructive-foreground: oklch(0.98 0.005 264);
   --success: oklch(0.66 0.14 148);
   --success-foreground: oklch(0.16 0.01 148);
+  --hostile: oklch(0.645 0.18 25);
   --plate: oklch(0.301 0.01 264);
   --plate-foreground: oklch(0.86 0.008 264);
   --border: oklch(0.301 0.009 264);

@@ -327,7 +327,7 @@ export function UnitSymbol({ icon, echelon, size = 72, label, className }: Props
       height={(size * 104) / 88}
       role="img"
       aria-label={label ?? "Unit symbol"}
-      className={cn("text-primary", className)}
+      className={cn("text-hostile", className)}
     >
       {label && <title>{label}</title>}
       {echelon && <Amplifier echelon={echelon} />}

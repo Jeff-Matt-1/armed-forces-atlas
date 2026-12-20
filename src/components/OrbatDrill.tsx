@@ -53,16 +53,10 @@ function Slot({
         "inline-flex shrink-0 rounded-full",
         // The answer lands, then either stays lit or is taken away again.
         verdict === "right" && "afa-land shadow-[0_0_0_3px_rgba(52,211,153,0.5)]",
-        verdict === "wrong" && "afa-reject shadow-[0_0_0_3px_rgba(248,113,113,0.55)]",
+        verdict === "wrong" && "afa-reject shadow-[0_0_0_3px_rgba(254,205,211,0.85)]",
       )}
     >
-      <UnitSymbol
-        icon={unit.icon}
-        echelon={unit.echelon}
-        size={size}
-        label={unit.name}
-        className={verdict === "right" ? "text-emerald-400" : "text-red-400"}
-      />
+      <UnitSymbol icon={unit.icon} echelon={unit.echelon} size={size} label={unit.name} />
     </span>
   );
 }
@@ -304,7 +298,7 @@ function OptionButton({
         symbol && label && "flex-col gap-1",
         state === "idle" && "border-border bg-card hover:border-primary hover:bg-secondary",
         state === "right" && "border-emerald-400 bg-emerald-400/10 text-emerald-300",
-        state === "wrong" && "afa-shake border-red-400 bg-red-400/10 text-red-300",
+        state === "wrong" && "afa-shake border-red-200 bg-red-950/80 text-red-200",
         state === "done" && "border-border bg-card/40 text-muted-foreground opacity-45",
       )}
     >
