@@ -46,6 +46,41 @@ const B = CY + 14;
 const wx = (x: number) => CX + ((x - 100) * HALF) / 72;
 const wy = (y: number) => CY + ((y - 100) * HALF) / 72;
 
+/**
+ * As much of a copy behind as a copy behind can be seen: three edges, left
+ * vertex up over the top to the bottom one. The fourth, from the bottom
+ * vertex back to the left one, is the only edge of an offset copy that falls
+ * inside the front symbol, where a card behind a card shows nothing. Drawing
+ * it put a stray diagonal straight through the arm icon.
+ *
+ * The other three cost nothing. Stepping by equal amounts right and up moves
+ * a copy along a line of slope minus one, which is the direction the frame's
+ * own upper-left and lower-right edges run in, so those two edges of a copy
+ * lie on the front symbol's edges extended rather than crossing anything, and
+ * the upper-right edge is wholly outside it.
+ */
+const BEHIND = `M${CX - HALF} ${CY} L${CX} ${CY - HALF} L${CX + HALF} ${CY} L${CX} ${CY + HALF}`;
+
+/*
+  How far each copy behind the front one sits: to the right, and the same
+  distance up again.
+
+  The two are equal on purpose. The frame is a square diamond, so its upper
+  edges run at forty-five degrees, and a copy that moves right at least as
+  fast as it rises can never cross above the front symbol's own upper edge.
+  That is what keeps the whole band above the frame free for the echelon
+  amplifier, which would otherwise be drawn straight through the copies.
+  The symbol therefore grows wider as the count rises, but never taller.
+*/
+const STACK_STEP = 10;
+/**
+ * Three drawn at most.
+ *
+ * Past three the eye stops counting shapes and reads "several", which is the
+ * wrong answer when the real number is five. The name carries the figure.
+ */
+const STACK_MAX = 3;
+
 const DOTS: Partial<Record<EchelonCode, number>> = { squad: 1, platoon: 3 };
 const BARS: Partial<Record<EchelonCode, number>> = { company: 1, battalion: 2, regiment: 3 };
 const CROSSES: Partial<Record<EchelonCode, number>> = {
@@ -313,23 +348,46 @@ type Props = {
   /** Rendered width in pixels. The glyph keeps its own proportions. */
   size?: number;
   label?: string;
+  /** How many of this unit there are. Over one is drawn as a stack. */
+  count?: number | undefined;
   className?: string;
 };
 
-export function UnitSymbol({ icon, echelon, size = 72, label, className }: Props) {
+export function UnitSymbol({ icon, echelon, size = 72, label, count, className }: Props) {
   if (!icon && !echelon) return null;
+  const behind = Math.min(Math.trunc(count ?? 1), STACK_MAX) - 1;
+  const width = 88 + Math.max(behind, 0) * STACK_STEP;
   return (
     <svg
       // The window is cropped to the frame's own width so a square diamond
-      // still renders at the width the caller asks for.
-      viewBox="6 0 88 104"
-      width={size}
+      // still renders at the width the caller asks for, and widened by
+      // however far the stack reaches so the copies are not clipped off.
+      viewBox={`6 0 ${width} 104`}
+      width={(size * width) / 88}
       height={(size * 104) / 88}
       role="img"
       aria-label={label ?? "Unit symbol"}
       className={cn("text-hostile", className)}
     >
       {label && <title>{label}</title>}
+      {/*
+        The copies behind, frame only. A second amplifier and a second icon
+        peeking out from under the first would be noise at thirty-four pixels,
+        and the front symbol has already said which unit this is: all the ones
+        behind have to say is that there are more of it. Furthest back first,
+        so each is overdrawn by the one in front of it.
+      */}
+      {Array.from({ length: Math.max(behind, 0) }, (_, i) => behind - i).map((n) => (
+        <path
+          key={n}
+          d={BEHIND}
+          transform={`translate(${n * STACK_STEP} ${-n * STACK_STEP})`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+      ))}
       {echelon && <Amplifier echelon={echelon} />}
       <path
         d={`M${CX - HALF} ${CY} L${CX} ${CY - HALF} L${CX + HALF} ${CY} L${CX} ${CY + HALF} Z`}

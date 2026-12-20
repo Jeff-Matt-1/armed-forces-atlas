@@ -202,6 +202,7 @@ export const topFormations: Formation[] = [
   {
     slug: "military-district",
     parent: "armed-forces",
+    count: 5,
     kind: "echelon",
     name: "Military District",
     aka: "Voyennyy okrug (VO)",

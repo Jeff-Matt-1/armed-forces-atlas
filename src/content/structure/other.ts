@@ -59,6 +59,7 @@ export const otherFormations: Formation[] = [
   {
     slug: "parachute-regiment",
     parent: "airborne-division",
+    count: 3,
     kind: "echelon",
     name: "Parachute Regiment",
     aka: "Parashyutno-desantnyy polk (pdp)",
@@ -83,6 +84,7 @@ export const otherFormations: Formation[] = [
   {
     slug: "parachute-battalion",
     parent: "parachute-regiment",
+    count: 3,
     kind: "echelon",
     name: "Parachute Battalion",
     aka: "Parashyutno-desantnyy batalon (pdb)",
@@ -108,6 +110,7 @@ export const otherFormations: Formation[] = [
   {
     slug: "parachute-company",
     parent: "parachute-battalion",
+    count: 3,
     kind: "echelon",
     name: "Parachute Company",
     aka: "Parashyutno-desantnaya rota (pdr)",
@@ -131,6 +134,7 @@ export const otherFormations: Formation[] = [
   {
     slug: "parachute-platoon",
     parent: "parachute-company",
+    count: 3,
     kind: "echelon",
     name: "Parachute Platoon",
     aka: "Parashyutno-desantnyy vzvod (pdv)",
@@ -154,6 +158,7 @@ export const otherFormations: Formation[] = [
   {
     slug: "parachute-squad",
     parent: "parachute-platoon",
+    count: 3,
     kind: "echelon",
     name: "Parachute Squad",
     aka: "Parashyutno-desantnoye otdeleniye (pdo)",

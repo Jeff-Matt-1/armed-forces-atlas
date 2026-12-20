@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import { UnitSymbol } from "@/components/UnitSymbol";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { StringKey } from "@/i18n/strings";
-import { childrenOf, getFormation, type Formation } from "@/lib/structure";
+import { childrenOf, getFormation, withCount, type Formation } from "@/lib/structure";
 import { cn } from "@/lib/utils";
 
 /**
@@ -53,14 +53,17 @@ function Row({ formation, depth }: { formation: Formation; depth: number }) {
           icon={formation.icon}
           echelon={formation.echelon}
           size={34}
-          label={formation.name}
+          count={formation.count}
+          label={withCount(formation)}
           className={cn(
             "shrink-0 self-center",
             formation.kind === "branch" && "text-muted-foreground",
           )}
         />
         <span className="min-w-0 flex-1 self-center">
-          <span className="designation block truncate text-sm font-semibold">{formation.name}</span>
+          <span className="designation block truncate text-sm font-semibold">
+            {withCount(formation)}
+          </span>
           {formation.aka && (
             <span className="block truncate text-xs text-muted-foreground">{formation.aka}</span>
           )}

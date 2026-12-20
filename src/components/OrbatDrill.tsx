@@ -4,6 +4,7 @@ import { UnitSymbol } from "@/components/UnitSymbol";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { OrbatQuestion } from "@/lib/orbat";
+import { withCount } from "@/lib/structure";
 import { cn } from "@/lib/utils";
 
 type Verdict = "right" | "wrong";
@@ -56,7 +57,18 @@ function Slot({
         verdict === "wrong" && "afa-reject shadow-[0_0_0_3px_rgba(254,205,211,0.85)]",
       )}
     >
-      <UnitSymbol icon={unit.icon} echelon={unit.echelon} size={size} label={unit.name} />
+      {/*
+        The count only once the answer is right. A unit dropped into the wrong
+        slot is not three of anything, and drawing it as a stack while it is
+        being refused would be stating a fact about a formation it is not in.
+      */}
+      <UnitSymbol
+        icon={unit.icon}
+        echelon={unit.echelon}
+        size={size}
+        count={verdict === "right" ? unit.count : undefined}
+        label={unit.name}
+      />
     </span>
   );
 }
@@ -154,7 +166,7 @@ export function OrbatDrill({
                       <Slot question={question} placed={picked} verdict={verdict} size={cellSize} />
                       <span className="w-full text-center text-[10px] leading-tight [overflow-wrap:anywhere] text-muted-foreground">
                         {verdict === "right"
-                          ? question.answer.name
+                          ? withCount(question.answer)
                           : /* keep the gap unnamed, or it answers itself */ "—"}
                       </span>
                     </span>
@@ -167,11 +179,12 @@ export function OrbatDrill({
                       icon={child.icon}
                       echelon={child.echelon}
                       size={cellSize}
-                      label={child.name}
+                      count={child.count}
+                      label={withCount(child)}
                       className="text-muted-foreground"
                     />
                     <span className="w-full text-center text-[10px] leading-tight [overflow-wrap:anywhere] text-muted-foreground">
-                      {child.name}
+                      {withCount(child)}
                     </span>
                   </span>
                 );

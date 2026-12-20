@@ -10,6 +10,32 @@ const slugs = new Set(formations.map((f) => f.slug));
 const itemSlugs = new Set(items.map((i) => i.slug));
 
 describe("force structure tree", () => {
+  test("a count is only there when there is more than one of something", () => {
+    // count is optional and absent means one, so a count of one is noise that
+    // would draw a "stack" of a single symbol and append a pointless x1.
+    const offenders = formations
+      .filter((f) => f.count !== undefined && (!Number.isInteger(f.count) || f.count < 2))
+      .map((f) => `${f.slug}: ${f.count}`);
+    expect(offenders).toEqual([]);
+  });
+
+  test("only a sub-unit carries a count, since a count is of the parent's", () => {
+    const offenders = formations
+      .filter((f) => f.count !== undefined && (f.parent === null || f.kind !== "echelon"))
+      .map((f) => f.slug);
+    expect(offenders).toEqual([]);
+  });
+
+  test("the formations known to come in threes say so", () => {
+    // Spot checks against the parents' own composition lines, so that losing
+    // a count silently is a failure rather than a quietly wrong chart.
+    for (const slug of ["motor-rifle-company", "motor-rifle-platoon", "tank-company"]) {
+      expect(getFormation(slug)?.count).toBe(3);
+    }
+    expect(getFormation("sp-howitzer-battalion")?.count).toBe(2);
+    expect(getFormation("mortar-battery")?.count).toBeUndefined();
+  });
+
   test("slugs are unique", () => {
     const seen = new Set<string>();
     const duplicates = formations.filter((f) =>

@@ -135,6 +135,14 @@ export type Formation = {
   summary: string;
   /** What it contains that is not itself a node — roles, attached subunits. */
   composition: string[];
+  /**
+   * How many of this unit the parent holds, where it holds more than one.
+   *
+   * Absent means one. A battalion has three motor rifle companies, and one
+   * symbol on a chart says the opposite of that, so the symbol is drawn as a
+   * stack and the name carries the number.
+   */
+  count?: number;
   /** Slugs of recognition entries fielded here, which link back to their cards. */
   equipment: string[];
   doctrineNote: string | null;

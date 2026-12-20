@@ -9,6 +9,7 @@ import {
   getFormation,
   groupedChildren,
   pathTo,
+  withCount,
   type Formation,
 } from "@/lib/structure";
 
@@ -62,11 +63,12 @@ function ChildList({ title, formations }: { title: string; formations: Formation
                 icon={child.icon}
                 echelon={child.echelon}
                 size={46}
-                label={child.name}
+                count={child.count}
+                label={withCount(child)}
                 className="shrink-0"
               />
               <span className="min-w-0">
-                <span className="designation block text-sm font-semibold">{child.name}</span>
+                <span className="designation block text-sm font-semibold">{withCount(child)}</span>
                 {child.aka && (
                   <span className="mt-0.5 block text-xs text-muted-foreground">{child.aka}</span>
                 )}

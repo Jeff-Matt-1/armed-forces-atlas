@@ -37,6 +37,19 @@ export function childrenOf(slug: string): Formation[] {
  * of content — the formations beneath it and the arms that serve in it — and
  * listing them together is what makes most published orbats unreadable.
  */
+/**
+ * A unit's name with the number of them the parent holds.
+ *
+ * The stacked symbol says "more than one" at a glance, which is the thing a
+ * single symbol got wrong. It cannot say five: three shapes is as many as the
+ * eye reads without counting, so the figure itself goes on the name.
+ */
+export function withCount(formation: Formation): string {
+  return formation.count && formation.count > 1
+    ? `${formation.name} \u00d7${formation.count}`
+    : formation.name;
+}
+
 export function groupedChildren(slug: string): {
   echelons: Formation[];
   branches: Formation[];

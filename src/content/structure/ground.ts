@@ -132,6 +132,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "motor-rifle-regiment",
     parent: "motor-rifle-division",
+    count: 3,
     kind: "echelon",
     name: "Motor Rifle Regiment",
     aka: "Motostrelkovyy polk (msp)",
@@ -215,6 +216,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "motor-rifle-battalion",
     parent: "motor-rifle-brigade",
+    count: 3,
     kind: "echelon",
     name: "Motor Rifle Battalion",
     aka: "Motostrelkovyy batalon (msb)",
@@ -242,6 +244,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "motor-rifle-company",
     parent: "motor-rifle-battalion",
+    count: 3,
     kind: "echelon",
     name: "Motor Rifle Company",
     aka: "Motostrelkovaya rota (msr)",
@@ -266,6 +269,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "motor-rifle-platoon",
     parent: "motor-rifle-company",
+    count: 3,
     kind: "echelon",
     name: "Motor Rifle Platoon",
     aka: "Motostrelkovyy vzvod (msv)",
@@ -289,6 +293,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "motor-rifle-squad",
     parent: "motor-rifle-platoon",
+    count: 3,
     kind: "echelon",
     name: "Motor Rifle Squad",
     aka: "Motostrelkovoye otdeleniye (mso)",
@@ -339,6 +344,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "tank-company",
     parent: "tank-battalion",
+    count: 3,
     kind: "echelon",
     name: "Tank Company",
     aka: "Tankovaya rota (tr)",
@@ -363,6 +369,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "tank-platoon",
     parent: "tank-company",
+    count: 3,
     kind: "echelon",
     name: "Tank Platoon",
     aka: "Tankovyy vzvod (tv)",
@@ -383,6 +390,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "tank-crew",
     parent: "tank-platoon",
+    count: 3,
     kind: "echelon",
     name: "Tank Crew",
     aka: "Ekipazh tanka",
@@ -408,6 +416,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "sp-howitzer-battalion",
     parent: "motor-rifle-brigade",
+    count: 2,
     kind: "echelon",
     name: "Self-Propelled Howitzer Battalion",
     aka: "Samokhodnyy artilleriyskiy divizion (sadn)",
@@ -432,6 +441,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "artillery-battery",
     parent: "sp-howitzer-battalion",
+    count: 3,
     kind: "echelon",
     name: "Artillery Battery",
     aka: "Artilleriyskaya batareya (abatr)",
@@ -504,6 +514,7 @@ export const groundFormations: Formation[] = [
   {
     slug: "air-defence-battalion",
     parent: "motor-rifle-brigade",
+    count: 2,
     kind: "echelon",
     name: "Air Defence Battalion",
     aka: "Zenitnyy raketnyy divizion (zrdn)",
