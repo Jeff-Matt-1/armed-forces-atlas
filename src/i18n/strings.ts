@@ -968,7 +968,7 @@ const et: Record<StringKey, string> = {
   "orbat.belongsTo": "Kuulub:",
   "orbat.promptName": "Millist üksust see sümbol näitab?",
   "orbat.promptEchelon": "Kui suur see üksus on?",
-  "orbat.right": "Just see.",
+  "orbat.right": "Õige",
   "orbat.next": "Edasi",
   "orbat.again": "Uuesti",
   "orbat.score": "Esimesel katsel õigesti:",
