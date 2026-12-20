@@ -95,6 +95,8 @@ export type UnitIcon =
   | "ew"
   | "nbc"
   | "antitank"
+  | "grenade-launcher"
+  | "sniper"
   | "medical"
   | "maintenance"
   | "logistics"

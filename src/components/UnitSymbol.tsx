@@ -34,6 +34,18 @@ const R = 70;
 const T = CY - 14;
 const B = CY + 14;
 
+/**
+ * APP-6 weapon geometry, converted rather than re-guessed.
+ *
+ * The weapon icons are specified against a frame of another size from the
+ * inscribed box above, and they are deliberately taller than it: a grenade
+ * launcher squashed into L..R by T..B stops being the symbol. These map the
+ * standard's own coordinates — a diamond of half-diagonal 72 about (100, 100)
+ * — onto this file's frame, so the proportions survive the move.
+ */
+const wx = (x: number) => CX + ((x - 100) * HALF) / 72;
+const wy = (y: number) => CY + ((y - 100) * HALF) / 72;
+
 const DOTS: Partial<Record<EchelonCode, number>> = { squad: 1, platoon: 3 };
 const BARS: Partial<Record<EchelonCode, number>> = { company: 1, battalion: 2, regiment: 3 };
 const CROSSES: Partial<Record<EchelonCode, number>> = {
@@ -172,6 +184,36 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
     // cross fills it, and maintenance is a half-ring opening left on a shaft.
     case "antitank":
       return <path d={`M${L} ${B} L${CX} ${T} L${R} ${B}`} />;
+    /*
+      A weapon is a shaft with an arrowhead, pointing the way it fires. APP-6:
+      "the use of the circle in the centre of the shaft indicates a grenade
+      launcher system"; bars across the shaft below it give the weight class,
+      one light, two medium, three heavy. The AGS-17 is a crew-served
+      automatic launcher on a tripod, the Mk-19's opposite number, so it is
+      the heavy one. The plain infantry cross this used to carry said only
+      that the platoon had men in it.
+    */
+    case "grenade-launcher":
+      return (
+        <>
+          <line x1={wx(100)} y1={wy(60)} x2={wx(100)} y2={wy(140)} />
+          <path d={`M${wx(85)} ${wy(75)} L${wx(100)} ${wy(60)} L${wx(115)} ${wy(75)}`} />
+          <circle cx={wx(100)} cy={wy(90)} r={(10 * HALF) / 72} />
+          {[110, 120, 130].map((y) => (
+            <line key={y} x1={wx(85)} y1={wy(y)} x2={wx(115)} y2={wy(y)} />
+          ))}
+        </>
+      );
+    // The sight picture rather than the rifle: a horizontal line broken in the
+    // middle, with the vertical hair hanging below the break.
+    case "sniper":
+      return (
+        <>
+          <line x1={wx(60)} y1={wy(85)} x2={wx(90)} y2={wy(85)} />
+          <line x1={wx(110)} y1={wy(85)} x2={wx(140)} y2={wy(85)} />
+          <line x1={wx(100)} y1={wy(90)} x2={wx(100)} y2={wy(115)} />
+        </>
+      );
     case "medical":
       return (
         <>
