@@ -446,11 +446,14 @@ const en = {
   // Force structure
   "orbat.title": "Order of battle drill",
   "orbat.lead":
-    "A formation with one of its sub-units taken out of it, and symbols to read. Nothing here is above brigade level.",
+    "Put a missing sub-unit back where it belongs. Find the one unit that is not part of the formation at all. Read what the symbols say. Nothing here is above brigade level.",
   "orbat.back": "Back to the structure",
   "orbat.cta": "Drill the structure",
-  "orbat.ctaHint": "Put the missing sub-unit back where it belongs, and read what the symbols say.",
+  "orbat.ctaHint":
+    "Put the missing sub-unit back, find the one that does not belong, and read what the symbols say.",
   "orbat.promptMissing": "Which unit is missing?",
+  "orbat.promptOutsider": "Which of these is not part of this formation?",
+  "orbat.belongsTo": "Part of:",
   "orbat.promptName": "Which unit does this symbol show?",
   "orbat.promptEchelon": "What size is this unit?",
   "orbat.right": "That is the one.",
@@ -955,11 +958,14 @@ const et: Record<StringKey, string> = {
   // Force structure
   "orbat.title": "Lahingukoosseisu harjutus",
   "orbat.lead":
-    "Koosseis, millest on üks allüksus välja võetud, ning sümbolid mida lugeda. Midagi ei ole siin brigaadist kõrgemal.",
+    "Pane puuduv allüksus oma kohale tagasi. Leia üksus mis koosseisu üldse ei kuulu. Loe välja mida sümbolid ütlevad. Midagi ei ole siin brigaadist kõrgemal.",
   "orbat.back": "Tagasi struktuuri juurde",
   "orbat.cta": "Harjuta struktuuri",
-  "orbat.ctaHint": "Pane puuduv allüksus oma kohale tagasi ning loe välja mida sümbolid ütlevad.",
+  "orbat.ctaHint":
+    "Pane puuduv allüksus tagasi, leia see mis ei kuulu, ning loe välja mida sümbolid ütlevad.",
   "orbat.promptMissing": "Milline üksus on puudu?",
+  "orbat.promptOutsider": "Milline neist ei kuulu sellesse koosseisu?",
+  "orbat.belongsTo": "Kuulub:",
   "orbat.promptName": "Millist üksust see sümbol näitab?",
   "orbat.promptEchelon": "Kui suur see üksus on?",
   "orbat.right": "Just see.",

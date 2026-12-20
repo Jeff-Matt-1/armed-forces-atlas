@@ -120,9 +120,11 @@ export function OrbatDrill({
   const prompt =
     question.kind === "missing-child"
       ? t("orbat.promptMissing")
-      : question.kind === "name-unit"
-        ? t("orbat.promptName")
-        : t("orbat.promptEchelon");
+      : question.kind === "odd-one-out"
+        ? t("orbat.promptOutsider")
+        : question.kind === "name-unit"
+          ? t("orbat.promptName")
+          : t("orbat.promptEchelon");
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -183,6 +185,24 @@ export function OrbatDrill({
             </div>
           </div>
         </>
+      ) : question.kind === "odd-one-out" ? (
+        <>
+          {/*
+            No tree here on purpose. The question is about membership, not
+            shape, and drawing sixteen sub-units of which three are then
+            offered again below would only invite the reader to match pictures
+            instead of recalling what the formation holds.
+          */}
+          <p className="mt-1 text-sm text-muted-foreground">{question.parent.name}</p>
+          <div className="mt-4 flex justify-center border border-border bg-card p-6">
+            <UnitSymbol
+              icon={question.parent.icon}
+              echelon={question.parent.echelon}
+              size={88}
+              label={question.parent.name}
+            />
+          </div>
+        </>
       ) : (
         <div className="mt-4 flex justify-center border border-border bg-card p-6">
           <UnitSymbol
@@ -197,7 +217,10 @@ export function OrbatDrill({
       <div
         className={cn(
           "mt-5 grid gap-2",
-          question.kind === "missing-child" ? "grid-cols-4" : "grid-cols-1 sm:grid-cols-2",
+          question.kind === "missing-child" && "grid-cols-4",
+          question.kind === "odd-one-out" && "grid-cols-2 sm:grid-cols-4",
+          (question.kind === "name-unit" || question.kind === "read-echelon") &&
+            "grid-cols-1 sm:grid-cols-2",
         )}
       >
         {question.kind === "read-echelon"
@@ -213,7 +236,7 @@ export function OrbatDrill({
               <OptionButton
                 key={option.slug}
                 label={question.kind === "missing-child" ? null : option.name}
-                symbol={question.kind === "missing-child" ? option : undefined}
+                symbol={question.kind === "name-unit" ? undefined : option}
                 state={buttonState(option.slug, picked, verdict, spent, answerKey)}
                 onClick={() => choose(option.slug)}
               />
@@ -223,6 +246,16 @@ export function OrbatDrill({
       {verdict === "right" && (
         <div className="mt-5 border-l-2 border-emerald-400 bg-card py-3 pl-4">
           <p className="text-sm font-semibold text-emerald-400">{t("orbat.right")}</p>
+          {question.kind === "odd-one-out" && (
+            <>
+              <p className="mt-1 text-sm font-semibold">{question.answer.name}</p>
+              {question.home && (
+                <p className="text-[11px] tracking-widest text-muted-foreground uppercase">
+                  {t("orbat.belongsTo")} {question.home.name}
+                </p>
+              )}
+            </>
+          )}
           {question.kind !== "read-echelon" && question.answer.summary && (
             <p className="mt-1 text-sm text-muted-foreground">{question.answer.summary}</p>
           )}
@@ -268,22 +301,29 @@ function OptionButton({
       disabled={state === "done" || state === "right"}
       className={cn(
         "flex min-h-14 items-center justify-center gap-2 border px-3 py-2 text-sm transition-colors",
+        symbol && label && "flex-col gap-1",
         state === "idle" && "border-border bg-card hover:border-primary hover:bg-secondary",
         state === "right" && "border-emerald-400 bg-emerald-400/10 text-emerald-300",
         state === "wrong" && "afa-shake border-red-400 bg-red-400/10 text-red-300",
         state === "done" && "border-border bg-card/40 text-muted-foreground opacity-45",
       )}
     >
-      {symbol ? (
+      {symbol && (
         <UnitSymbol
           icon={symbol.icon as never}
           echelon={symbol.echelon as never}
           size={46}
           label={symbol.name}
         />
-      ) : (
-        label
       )}
+      {label &&
+        (symbol ? (
+          <span className="text-center text-[11px] leading-tight [overflow-wrap:anywhere]">
+            {label}
+          </span>
+        ) : (
+          label
+        ))}
     </button>
   );
 }

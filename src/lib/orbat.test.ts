@@ -5,9 +5,12 @@ import {
   buildOrbatDrill,
   drillParents,
   drillPool,
+  membershipParents,
   missingChildQuestion,
+  oddOneOutQuestion,
+  outsidersOf,
 } from "@/lib/orbat";
-import { childrenOf, descendantsOf } from "@/lib/structure";
+import { childrenOf, descendantsOf, pathTo } from "@/lib/structure";
 
 const look = (f: { icon: string | null; echelon: string | null }) => `${f.icon}/${f.echelon}`;
 
@@ -33,6 +36,19 @@ function everyTreeQuestion() {
       .map((q) => ({
         parent: p,
         q: q as Extract<NonNullable<typeof q>, { kind: "missing-child" }>,
+      })),
+  );
+}
+
+/** Every membership question the drill can put, one per outsider of every usable parent. */
+function everyMembershipQuestion() {
+  return membershipParents().flatMap((p) =>
+    outsidersOf(p)
+      .map((f) => oddOneOutQuestion(p, Math.random, f.slug))
+      .filter((q) => q?.kind === "odd-one-out")
+      .map((q) => ({
+        parent: p,
+        q: q as Extract<NonNullable<typeof q>, { kind: "odd-one-out" }>,
       })),
   );
 }
@@ -109,6 +125,57 @@ describe("order of battle drill", () => {
     }
   });
 
+  test("the brigade carries the membership question the tree question cannot", () => {
+    // The whole reason this kind exists: outside the brigade only six units
+    // are smaller than it and five are parachute, so three wrong answers of
+    // distinct arms cannot be found and the tree question rightly gives up.
+    expect(drillParents().map((p) => p.slug)).not.toContain(DRILL_ROOT);
+    expect(membershipParents().map((p) => p.slug)).toContain(DRILL_ROOT);
+  });
+
+  test("exactly one membership option is foreign to the formation", () => {
+    for (const { parent, q } of everyMembershipQuestion()) {
+      const inside = new Set([
+        parent.slug,
+        ...descendantsOf(parent.slug).map((f) => f.slug),
+        ...pathTo(parent.slug).map((f) => f.slug),
+      ]);
+      const foreign = q.options.filter((o) => !inside.has(o.slug));
+      expect(foreign.map((o) => o.slug)).toEqual([q.answer.slug]);
+    }
+  });
+
+  test("the three that belong are the formation's own sub-units", () => {
+    for (const { parent, q } of everyMembershipQuestion()) {
+      const kids = new Set(childrenOf(parent.slug).map((c) => c.slug));
+      expect(q.inside.length).toBe(3);
+      expect(q.inside.filter((f) => !kids.has(f.slug))).toEqual([]);
+    }
+  });
+
+  test("no membership answer can be had from the amplifier alone", () => {
+    // A unit larger than the formation would be the odd one out on size, with
+    // no need to know which arms the formation fields.
+    for (const { parent, q } of everyMembershipQuestion()) {
+      for (const o of q.options) {
+        expect(LADDER.indexOf(o.echelon!)).toBeLessThan(LADDER.indexOf(parent.echelon!));
+      }
+    }
+  });
+
+  test("no two membership options are drawn the same", () => {
+    for (const { q } of everyMembershipQuestion()) {
+      const looks = q.options.map(look);
+      expect(new Set(looks).size).toBe(looks.length);
+    }
+  });
+
+  test("the outsider is shown where it really sits", () => {
+    for (const { q } of everyMembershipQuestion()) {
+      expect(q.home?.slug ?? null).toBe(q.answer.parent);
+    }
+  });
+
   test("a round is the length asked for, and every question is answerable", () => {
     for (let i = 0; i < 25; i++) {
       const round = buildOrbatDrill(10);
@@ -126,8 +193,16 @@ describe("order of battle drill", () => {
     }
   });
 
-  test("a round leans on the tree questions rather than the symbol ones", () => {
-    const round = buildOrbatDrill(10);
-    expect(round.filter((q) => q.kind === "missing-child").length).toBeGreaterThanOrEqual(5);
+  test("a round leans on the structure questions rather than the symbol ones", () => {
+    for (let i = 0; i < 25; i++) {
+      const round = buildOrbatDrill(10);
+      const structure = round.filter((q) => q.kind === "missing-child" || q.kind === "odd-one-out");
+      expect(structure.length).toBeGreaterThanOrEqual(7);
+      // The brigade is the root of the block and the one level that cannot
+      // carry a tree question, so every round has to reach it somehow.
+      expect(round.some((q) => q.kind === "odd-one-out" && q.parent.slug === DRILL_ROOT)).toBe(
+        true,
+      );
+    }
   });
 });

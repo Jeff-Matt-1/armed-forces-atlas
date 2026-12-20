@@ -46,6 +46,16 @@ export type OrbatQuestion =
       answer: Formation;
       options: Formation[];
     }
+  | {
+      kind: "odd-one-out";
+      parent: Formation;
+      /** Three units that really are directly under the parent. */
+      inside: Formation[];
+      /** The unit that is in no part of the formation, and where it does sit. */
+      answer: Formation;
+      home: Formation | null;
+      options: Formation[];
+    }
   | { kind: "name-unit"; subject: Formation; answer: Formation; options: Formation[] }
   | { kind: "read-echelon"; subject: Formation; answer: EchelonCode; options: EchelonCode[] };
 
@@ -88,14 +98,32 @@ function distinctByLook(candidates: Formation[], against: Formation[], want: num
 }
 
 /**
+ * Every unit that is genuinely not in this formation.
+ *
+ * Not the formation itself, not anywhere beneath it, not in the chain above
+ * it, and smaller than it. Absence from the row on screen is not enough: a
+ * tank company and a mortar battery both sit inside a motor rifle brigade, two
+ * levels down, so calling either of them foreign to the brigade would be a lie.
+ * The whole subtree is therefore barred, not merely the direct children. The
+ * size bar is there because nothing as large as the parent could sit under it
+ * anyway, so offering one asks nothing.
+ */
+export function outsidersOf(parent: Formation): Formation[] {
+  const inside = new Set([
+    parent.slug,
+    ...descendantsOf(parent.slug).map((f) => f.slug),
+    ...pathTo(parent.slug).map((f) => f.slug),
+  ]);
+  return allFormations.filter(
+    (f) => f.icon && f.echelon && !inside.has(f.slug) && rank(f.echelon) < rank(parent.echelon),
+  );
+}
+
+/**
  * A formation's tree with one child removed, and four symbols to fill it.
  *
- * A wrong answer has to be a unit that is not in this formation at all. It is
- * not enough for it to be absent from the row on screen: a tank company and a
- * mortar battery are both inside a motor rifle brigade, two levels down, so
- * offering either as the wrong answer to "what is missing from this brigade"
- * asks the reader to call a unit foreign when it is not. Everything beneath
- * the parent is therefore barred, not merely its direct children.
+ * A wrong answer has to be a unit that is not in this formation at all, which
+ * is what `outsidersOf` decides.
  *
  * At most one wrong answer per arm, which stops the giveaway pattern of three
  * parachute units beside one of something else, where the odd one out can be
@@ -114,24 +142,7 @@ export function missingChildQuestion(
   const gapIndex = children.indexOf(answer);
   const shown = children.filter((c) => c.slug !== answer.slug);
 
-  // Barred: the formation itself, everything inside it, and the chain above it.
-  const inside = new Set([
-    parent.slug,
-    ...descendantsOf(parent.slug).map((f) => f.slug),
-    ...pathTo(parent.slug).map((f) => f.slug),
-  ]);
-  const candidates = shuffle(
-    allFormations.filter(
-      (f) =>
-        f.icon &&
-        f.echelon &&
-        !inside.has(f.slug) &&
-        // A unit the size of the parent, or larger, could never be under it,
-        // so offering one is not a question worth asking.
-        rank(f.echelon) < rank(parent.echelon),
-    ),
-    rng,
-  );
+  const candidates = shuffle(outsidersOf(parent), rng);
 
   const takenLooks = new Set([answer, ...shown].map(look));
   const takenArms = new Set<string>();
@@ -155,9 +166,66 @@ export function missingChildQuestion(
   };
 }
 
-/** Every formation whose tree can carry an honest question. */
+/**
+ * Every formation whose tree can carry an honest question.
+ *
+ * Asked of every child rather than of one draw: which child is hidden decides
+ * which symbol the distractors may not reuse, so a formation that fails for
+ * one of its sub-units can still be asked about the rest, and `buildOrbatDrill`
+ * does exactly that.
+ */
 export function drillParents(): Formation[] {
-  return drillPool().filter((p) => missingChildQuestion(p, () => 0) !== null);
+  return drillPool().filter((p) =>
+    childrenOf(p.slug).some((c) => missingChildQuestion(p, () => 0, c.slug) !== null),
+  );
+}
+
+/**
+ * A formation, and four symbols of which exactly one is not part of it.
+ *
+ * This is the brigade's question. A brigade cannot carry a tree question
+ * honestly: outside its own subtree only six units are smaller than it and
+ * five of those are parachute, so three wrong answers of distinct arms cannot
+ * be found, and `missingChildQuestion` rightly gives up. Asked the other way
+ * round a single outsider is enough, and the knowledge tested is the same one
+ * — which arms a motor rifle brigade actually fields.
+ *
+ * The three insiders are its own direct sub-units, so "part of" has exactly
+ * one reading. The outsider comes from `outsidersOf`, so it is foreign to the
+ * whole subtree rather than merely to the three shown, and it is smaller than
+ * the parent, so the amplifier alone never gives the answer away.
+ */
+export function oddOneOutQuestion(
+  parent: Formation,
+  rng: () => number = Math.random,
+  outsider?: string,
+): OrbatQuestion | null {
+  const children = childrenOf(parent.slug).filter((c) => c.icon && c.echelon);
+  if (children.length < OPTIONS - 1) return null;
+
+  const pool = outsidersOf(parent);
+  const foreign = outsider ? pool.find((f) => f.slug === outsider) : shuffle(pool, rng)[0];
+  if (!foreign) return null;
+
+  const inside = distinctByLook(shuffle(children, rng), [foreign], OPTIONS - 1);
+  if (inside.length < OPTIONS - 1) return null;
+
+  return {
+    kind: "odd-one-out",
+    parent,
+    inside,
+    answer: foreign,
+    // Where it does sit, which is the thing worth saying once it is found.
+    home: foreign.parent ? (getFormation(foreign.parent) ?? null) : null,
+    options: shuffle([foreign, ...inside], rng),
+  };
+}
+
+/** Every formation whose membership can be asked about, by the same rule. */
+export function membershipParents(): Formation[] {
+  return drillPool().filter((p) =>
+    outsidersOf(p).some((f) => oddOneOutQuestion(p, () => 0, f.slug) !== null),
+  );
 }
 
 /** A symbol, and four units it might be. */
@@ -209,30 +277,55 @@ export function readEchelonQuestion(
   };
 }
 
-/**
- * A round of mixed questions.
- *
- * The tree questions come first in the weighting because they are the ones
- * that teach shape; the symbol questions exist so that a reader who cannot yet
- * read an amplifier is not simply stuck. Every child of every usable parent
- * gets its own tree question, so the round is drawn from the whole order of
- * battle rather than from two or three lucky draws.
- */
-export function buildOrbatDrill(length = 10, rng: () => number = Math.random): OrbatQuestion[] {
-  const tree = drillParents()
+/** Every tree question there is: one per child of every parent that can carry them. */
+function everyTreeQuestion(rng: () => number): OrbatQuestion[] {
+  return drillParents()
     .flatMap((p) => childrenOf(p.slug).map((c) => missingChildQuestion(p, rng, c.slug)))
     .filter((q): q is OrbatQuestion => q !== null);
+}
+
+/** Every membership question there is: one per outsider of every usable parent. */
+function everyMembershipQuestion(rng: () => number): OrbatQuestion[] {
+  return membershipParents()
+    .flatMap((p) => outsidersOf(p).map((f) => oddOneOutQuestion(p, rng, f.slug)))
+    .filter((q): q is OrbatQuestion => q !== null);
+}
+
+/**
+ * A round of mixed questions: four parts tree, three parts membership, the
+ * rest symbols.
+ *
+ * The structure questions carry the block, because they are the ones that
+ * teach shape. The symbol questions are there so that a reader who cannot yet
+ * read an amplifier is not simply stuck. Each family is drawn from every
+ * question it can put rather than from two or three lucky draws.
+ */
+export function buildOrbatDrill(length = 10, rng: () => number = Math.random): OrbatQuestion[] {
+  const tree = everyTreeQuestion(rng);
+  const membership = everyMembershipQuestion(rng);
   const symbols = shuffle(drillPool(), rng)
     .slice(0, 14)
     .flatMap((f) => [nameUnitQuestion(f, rng), readEchelonQuestion(f, rng)])
     .filter((q): q is OrbatQuestion => q !== null);
 
-  const wantTree = Math.min(Math.ceil(length * 0.6), tree.length);
+  // One of the brigade's own questions always makes the round. It is the root
+  // of the block and the one level that cannot carry a tree question, so
+  // leaving it to chance would mean half of all rounds never mentioned it.
+  const atRoot = (q: OrbatQuestion) => q.kind === "odd-one-out" && q.parent.slug === DRILL_ROOT;
+  const wantMembership = Math.min(Math.round(length * 0.3), membership.length);
+  const structure = [
+    ...shuffle(tree, rng).slice(0, Math.min(Math.round(length * 0.4), tree.length)),
+    ...[
+      ...shuffle(membership.filter(atRoot), rng).slice(0, 1),
+      ...shuffle(
+        membership.filter((q) => !atRoot(q)),
+        rng,
+      ),
+    ].slice(0, wantMembership),
+  ];
+
   return shuffle(
-    [
-      ...shuffle(tree, rng).slice(0, wantTree),
-      ...shuffle(symbols, rng).slice(0, length - wantTree),
-    ],
+    [...structure, ...shuffle(symbols, rng).slice(0, Math.max(0, length - structure.length))],
     rng,
   ).slice(0, length);
 }
