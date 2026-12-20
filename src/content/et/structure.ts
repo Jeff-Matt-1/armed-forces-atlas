@@ -413,11 +413,11 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "Umbes 100",
     commander: "Kapitan",
     summary:
-      "Kolm rühma ja väike staabielement. BTR-idel kompaniis on tavaliselt lisaks tankitõrjejagu ja kuulipildujarühm, mida BMP-kompanii ei vaja, nii et paberil näevad need kaks erinevad välja kuigi teevad sama tööd.",
+      "Kolm rühma ja väike staabielement, rohkemat ei olegi. BTR-idel kompaniil võib lisaks olla tankitõrjejagu, mida BMP-kompanii ei vaja, ning see on ainus koht kus need kaks paberil erinevad.",
     composition: [
       "Kolm motolaskurrühma",
       "Umbes seitsmeliikmeline staabielement: ülem, asetäitja, vanemseersant, vanemmehaanik, meedik, granaadiheitja, maaradari operaator",
-      "Kuulipildujarühm ja tankitõrjejagu BTR-idel olevates kompaniides",
+      "Tankitõrjejagu BTR-idel olevates kompaniides",
     ],
     doctrineNote:
       "Kompanii on väikseim element, millele antakse tavapäraselt oma luure- või julgestusülesanne — luuresalk on tavaliselt tugevdatud kompanii, mis töötab kuni viiskümmend kilomeetrit põhijõududest eespool.",
@@ -1020,16 +1020,6 @@ export const etFormations: Record<string, FormationTranslation> = {
     composition: ["Kolm õlalt lastava raketi meeskonda Igla või Verbaga"],
     doctrineNote:
       "Rakett on ehitatud kopteri mootorit jälitama ning väikese elektridrooniga saab ta halvasti hakkama. Seepärast on pataljoni õhutõrje droonide vastu praktikas langenud kuulipildujatele ja segajatele.",
-  },
-  "company-mg-platoon": {
-    name: "Kuulipildujarühm",
-    strength: "Umbes 26",
-    commander: "Leytenant",
-    summary:
-      "Kuulub BTR-kompaniidele, kus vedukite oma tulest ei piisa kaitsja allasurumiseks. Kuus PKM-i või Pechenegi.",
-    composition: ["Kolm kuulipildujajagu kahe relvaga"],
-    doctrineNote:
-      "Tema ülesanne on hoida kaitsja pea all need paarsada meetrit mille laskurid lagedal veedavad, mis on hetk kus BTR-kompanii on kõige avatum.",
   },
   "company-antitank-squad": {
     name: "Tankitõrjejagu",

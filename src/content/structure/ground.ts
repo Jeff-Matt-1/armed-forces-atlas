@@ -251,11 +251,11 @@ export const groundFormations: Formation[] = [
     strength: "About 100",
     commander: "Kapitan",
     summary:
-      "Three platoons and a small headquarters. A company on BTRs usually carries an extra antitank squad and a machine gun platoon that a BMP company does not need, so the two look different on paper despite doing the same job.",
+      "Three platoons and a small headquarters, and that is the whole of it. A company on BTRs may carry an extra antitank squad that a BMP company does not need, which is the one place the two differ on paper.",
     composition: [
       "Three motor rifle platoons",
       "A headquarters of about seven: commander, deputy, senior sergeant, senior mechanic, medic, grenadier, radar operator",
-      "A machine gun platoon and an antitank squad in BTR-mounted companies",
+      "An antitank squad in BTR-mounted companies",
     ],
     equipment: ["bmp-2", "btr-82a", "pkp-pecheneg", "rpg-7"],
     doctrineNote:
@@ -674,7 +674,7 @@ export const groundFormations: Formation[] = [
     aka: "Snayperskaya rota",
     category: "podrazdeleniye",
     echelon: "company",
-    icon: "infantry",
+    icon: "sniper",
     strength: "About 60",
     commander: "Kapitan",
     summary:
@@ -794,7 +794,7 @@ export const groundFormations: Formation[] = [
     aka: "Granatometnyy vzvod (gv)",
     category: "podrazdeleniye",
     echelon: "platoon",
-    icon: "infantry",
+    icon: "grenade-launcher",
     strength: "About 26",
     commander: "Leytenant",
     summary:
@@ -952,26 +952,6 @@ export const groundFormations: Formation[] = [
     doctrineNote:
       "The missile is built to chase a helicopter's engine and copes badly with a small electric drone, which is why battalion air defence against drones has in practice fallen to machine guns and jammers instead.",
     sort: 59,
-  },
-
-  {
-    slug: "company-mg-platoon",
-    parent: "motor-rifle-company",
-    kind: "echelon",
-    name: "Machine Gun Platoon",
-    aka: "Pulemetnyy vzvod (pv)",
-    category: "podrazdeleniye",
-    echelon: "platoon",
-    icon: "infantry",
-    strength: "About 26",
-    commander: "Leytenant",
-    summary:
-      "Carried by BTR companies, where the carriers' own fire is not enough to pin a defender. Six PKM or Pecheneg guns.",
-    composition: ["Three machine gun sections of two guns"],
-    equipment: ["pkp-pecheneg", "kord"],
-    doctrineNote:
-      "Its task is to hold a defender's head down for the few hundred metres the riflemen spend in the open, which is the moment a BTR company is most exposed.",
-    sort: 60,
   },
 
   {
