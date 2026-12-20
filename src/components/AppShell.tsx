@@ -33,28 +33,35 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         {/*
-          Two rows on a phone, one on anything wider. The bar was a single
+          Two rows until the one row actually fits. The bar was a single
           non-wrapping row of a fixed height, so on a 375 px screen it needed
           554 px: the sign-in button sat entirely past the right edge and the
           language toggle was cut in half, reachable only by scrolling the page
           sideways. The nav takes the full width and drops to its own line
           below the brand, which leaves the controls that must always be
           reachable — language and sign in — on the first row.
+
+          The switch is at lg, not sm. Collapsing to one row at 640 px traded
+          the phone bug for a tablet one: from roughly 620 to 770 px the single
+          row still overflowed and the language button and sign in ran off the
+          right edge again. Six nav words, a tagline and three controls need
+          about 960 px in Estonian with the instructor link showing, so the
+          tagline waits for xl and the row itself for lg.
         */}
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 px-4 py-2 sm:h-14 sm:flex-nowrap sm:gap-6 sm:py-0">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 px-4 py-2 lg:h-14 lg:flex-nowrap lg:gap-6 lg:py-0">
           <Link to="/" className="flex items-baseline gap-2">
             <span className="designation text-sm font-bold tracking-tight text-primary">
               RECOG/RU
             </span>
-            <span className="plate-label hidden sm:inline">{t("shell.tagline")}</span>
+            <span className="plate-label hidden xl:inline">{t("shell.tagline")}</span>
           </Link>
 
-          <nav className="order-last flex w-full flex-wrap items-center gap-1 pt-1 sm:order-none sm:ml-auto sm:w-auto sm:flex-nowrap sm:pt-0">
+          <nav className="order-last flex w-full flex-wrap items-center gap-1 pt-1 lg:order-none lg:ml-auto lg:w-auto lg:flex-nowrap lg:pt-0">
             {NAV.map((entry) => (
               <Link
                 key={entry.to}
                 to={entry.to}
-                className="rounded-sm px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:px-2.5"
+                className="rounded-sm px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:px-2.5"
                 activeProps={{ className: "bg-secondary text-foreground" }}
               >
                 {t(entry.label)}
@@ -63,7 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {instructor.data && (
               <Link
                 to="/class"
-                className="rounded-sm px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:px-2.5"
+                className="rounded-sm px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:px-2.5"
                 activeProps={{ className: "bg-secondary text-foreground" }}
               >
                 {t("nav.class")}
@@ -73,11 +80,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {/*
             Grouped only so the group can be pushed to the right of the brand
-            on the phone's first row. "sm:contents" dissolves the wrapper on
-            wider screens, so the three sit in the bar's own gap spacing there
-            exactly as before.
+            on the first row while the nav has a line of its own. "lg:contents"
+            dissolves the wrapper once the bar is a single row, so the three sit
+            in its own gap spacing there exactly as before.
           */}
-          <div className="ml-auto flex items-center gap-2 sm:contents">
+          <div className="ml-auto flex items-center gap-2 lg:contents">
             <BadgeIndicator />
 
             <LanguageToggle />

@@ -24,7 +24,15 @@ function Row({ formation, depth }: { formation: Formation; depth: number }) {
   const { t } = useLocale();
   const echelon = echelonKey(formation);
   return (
-    <li className="bg-card">
+    /*
+      min-w-0 because a grid item's automatic minimum size is its min-content
+      width, and the name below is "truncate", which is white-space: nowrap.
+      Without it the row refused to shrink past the full width of the longest
+      name: on a 375 px screen every row was 501 px wide and the page scrolled
+      sideways, with the echelon label and the end of each name off-screen.
+      The ellipsis can only do its job once the row is allowed to be narrow.
+    */
+    <li className="min-w-0 bg-card">
       <Link
         to="/structure/$node"
         params={{ node: formation.slug }}
