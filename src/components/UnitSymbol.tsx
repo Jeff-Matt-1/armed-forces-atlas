@@ -190,12 +190,18 @@ function Icon({ icon }: { icon: UnitIcon }): ReactNode {
       // An open-bottomed box, and nothing inside it: the centre stem this
       // used to carry is not part of the engineer symbol.
       return <path d={`M${L + 2} ${B} V ${T + 8} H ${R - 2} V ${B}`} />;
+    /*
+      One diagonal across the frame with a step in the middle: the lightning
+      that stands for a radio link. What stood here was a pole with a pennant
+      flying from it, which is a signal flag and says nothing about
+      communications. These are the standard's own coordinates for the
+      hostile frame, converted like the weapons above.
+    */
     case "signal":
       return (
-        <>
-          <line x1={L + 6} y1={B} x2={L + 6} y2={T} />
-          <path d={`M${L + 6} ${T} L${R - 2} ${T + 8} L${L + 6} ${T + 16} Z`} />
-        </>
+        <path
+          d={`M${wx(57)} ${wy(70)} L${wx(100)} ${wy(110)} L${wx(100)} ${wy(90)} L${wx(143)} ${wy(130)}`}
+        />
       );
     case "ew":
       return (

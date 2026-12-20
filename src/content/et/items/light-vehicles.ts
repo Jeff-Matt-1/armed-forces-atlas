@@ -13,7 +13,7 @@ export const etLightVehicles: Record<string, ItemTranslation> = {
       "Katuseluuk rõngasalusega kabiini kohal",
     ],
     placements: [
-      "Motolaskur- ja tankibrigaadide luurekompaniid",
+      "Motolaskur- ja tankibrigaadide luureroodud",
       "Eriotstarbelised ja õhudessantüksused patrullsõidukina",
     ],
     doctrineNote:

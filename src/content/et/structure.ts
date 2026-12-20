@@ -5,7 +5,7 @@ import type { FormationTranslation } from "@/content/translations";
  *
  * `aka` is deliberately absent throughout: it holds the Russian name in
  * English transliteration, which does not change with the reading language.
- * Terminology follows Militerm — jagu, rühm, kompanii, patarei, pataljon,
+ * Terminology follows Militerm — jagu, rühm, rood, patarei, pataljon,
  * divisjon for an artillery battalion, rügement, brigaad, diviis.
  */
 export const etFormations: Record<string, FormationTranslation> = {
@@ -88,8 +88,8 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Iseseisev relvaliik, mida kindralstaap hoiab omaenda reservina, mitte maaväe osa. See säilitas diviisi- ja rügemendistruktuuri ka siis kui maavägi läks üle brigaadidele ning see on ainus relvaliik, mille masinad on piisavalt kerged langevarjuga heitmiseks.",
     composition: [
-      "Õhudessant- ja dessantründediviisid, igaühes kolm manöövrirügementi",
-      "Eraldiseisvad dessantründebrigaadid",
+      "Õhudessant- ja ründedessantdiviisid, igaühes kolm manöövrirügementi",
+      "Eraldiseisvad ründedessantbrigaadid",
       "Staabi all suurtükiväebrigaad, sidebrigaad ja erirügemendid",
     ],
     doctrineNote:
@@ -117,7 +117,7 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Varustus, transport, remont, kütus ja meditsiin, 2010. aastal ühe ministri asetäitja alla koondatud. See ei ole väeliik, kuid tal on oma brigaadide ja pataljonide ahel, mis ulatub keskladudest kuni rühmani, mis veab pataljoni laskemoona.",
     composition: [
       "Tagalabrigaadid üldväearmee tasandil",
-      "Tagalapataljonid ja remondikompaniid igas manöövribrigaadis",
+      "Tagalapataljonid ja remondiroodud igas manöövribrigaadis",
       "Raudteeväed, torujuhtmeväed ja teekomandandi üksused",
     ],
     doctrineNote:
@@ -164,7 +164,7 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Üks tankiarmee, 1. kaardiväe tankiarmee, mis on Vene jõududes ainus",
     ],
     doctrineNote:
-      "Tankid ei ole süsteemi keskmes. Nad manööverdavad selleks, et tule tulemust ära kasutada, mitte selleks et otsida tankiduelle. Seepärast lisatakse tankikompanii jalaväepataljonile palju sagedamini kui ta võitleb oma pataljoni koosseisus.",
+      "Tankid ei ole süsteemi keskmes. Nad manööverdavad selleks, et tule tulemust ära kasutada, mitte selleks et otsida tankiduelle. Seepärast lisatakse tankirood jalaväepataljonile palju sagedamini kui ta võitleb oma pataljoni koosseisus.",
   },
   "missile-troops-artillery": {
     name: "Raketivägi ja suurtükivägi",
@@ -203,16 +203,16 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Infooperatsioonide, tehnilise toetuse ja tagalakaitse üksused",
     ],
     doctrineNote:
-      "Luure pidamine viiendaks relvaliigiks tekitab ootuse, et ta maad hoiab. Seda luure ei tee. Erivägesid mõõdetakse selle järgi, mida nad manööver- ja suurtükiüksustel teha võimaldavad. Nad on laiali jaotatud, mitte koondatud: enamik neist tuleb sellel lehel allpool uuesti ette pataljoni või kompaniina brigaadi koosseisus.",
+      "Luure pidamine viiendaks relvaliigiks tekitab ootuse, et ta maad hoiab. Seda luure ei tee. Erivägesid mõõdetakse selle järgi, mida nad manööver- ja suurtükiüksustel teha võimaldavad. Nad on laiali jaotatud, mitte koondatud: enamik neist tuleb sellel lehel allpool uuesti ette pataljoni või roodina brigaadi koosseisus.",
   },
 
   "recon-troops": {
     name: "Luureüksused",
     strength: "Brigaadis luurepataljon, manööverpataljonis luurerühm",
     summary:
-      "Oma luure igal tasandil, eraldi GRU eriotstarbelistest brigaadidest. Brigaadi luurepataljonil on soomustatud luuremasinad ja jalgsipatrullid; allpool moodustavad pataljonid ja kompaniid patrulle oma koosseisust siis kui vaja.",
+      "Oma luure igal tasandil, eraldi GRU eriotstarbelistest brigaadidest. Brigaadi luurepataljonil on soomustatud luuremasinad ja jalgsipatrullid; allpool moodustavad pataljonid ja roodud patrulle oma koosseisust siis kui vaja.",
     composition: [
-      "Brigaadi luurepataljon: luurekompaniid, radarijagu, droonielement",
+      "Brigaadi luurepataljon: luureroodud, radarijagu, droonielement",
       "Pataljoni luurerühm",
       "Ülesande tarbeks moodustatud luuresalgad, -grupid ja -patrullid",
     ],
@@ -225,7 +225,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Liikuvus, liikuvuse tõkestamine ja varjatus. Pioneerid murravad enne rünnakut läbi miiniväljadest ja tõketest, rajavad neid kaitses, kaevavad sisse juhtimispunktid ja tulepositsioonid ning ehitavad ülepääsud, mis lasevad koosseisul jõe ületada.",
     composition: [
-      "Brigaadi pioneerpataljon: sapööri-, tõkkeraivamis- ja tehnilised kompaniid",
+      "Brigaadi pioneerpataljon: sapööri-, tõkkeraivamis- ja tehnilised roodud",
       "Pontoonsillaüksused armee ja ringkonna tasandil",
       "Ründepioneeribrigaadid, moodustatud ettevalmistatud kaitse murdmiseks",
     ],
@@ -247,11 +247,11 @@ export const etFormations: Record<string, FormationTranslation> = {
   },
   "ew-troops": {
     name: "Elektroonilise võitluse vägi",
-    strength: "Brigaadis üks kompanii, ringkonna tasandil brigaadid",
+    strength: "Brigaadis üks rood, ringkonna tasandil brigaadid",
     summary:
       "Segamine, suunamääramine ja elektrooniline kaitse, omaette relvaliigina ning orgaaniliselt brigaadini välja, mitte ülalt juurde antuna. Süsteemid sõidavad samadel veoki- ja roomikšassiidel nagu kõik muu, nii et tuvastamine käib antenni järgi.",
     composition: [
-      "Brigaadi elektroonilise võitluse kompanii, mis kaitseb koosseisu ja segab taktikalisi ühendusi",
+      "Brigaadi elektroonilise võitluse rood, mis kaitseb koosseisu ja segab taktikalisi ühendusi",
       "Ringkonna brigaadid kaugsegajate ja suunamääramissüsteemidega",
       "Droonivastane segamine, mis on nüüd viidud pataljoni tasandile ja allapoole",
     ],
@@ -260,11 +260,11 @@ export const etFormations: Record<string, FormationTranslation> = {
   },
   "nbc-troops": {
     name: "KBRT-kaitse vägi",
-    strength: "Brigaadis üks kompanii, ringkonna tasandil rügemendid",
+    strength: "Brigaadis üks rood, ringkonna tasandil rügemendid",
     summary:
       "Avastamine, saastest puhastamine ja suitsu panemine. Relvaliigile kuuluvad ka rasked leegiheitesüsteemid, mistõttu lõigule ilmunud TOS-1A on KBRT-kaitse vahend, mitte suurtükiväe oma, kuigi näeb välja nagu raketiheitja.",
     composition: [
-      "Brigaadi KBRT-kaitse kompanii: luure-, puhastus- ja suitsurühmad",
+      "Brigaadi KBRT-kaitse rood: luure-, puhastus- ja suitsurühmad",
       "Ringkonna KBRT-kaitse rügemendid",
       "Raske leegiheite üksused TOS-perekonnaga",
     ],
@@ -321,10 +321,10 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "600–900",
     commander: "Podpolkovnik, emapataljoni ülem",
     summary:
-      "Mitte püsiv koosseis vaid viis brigaadi lahingujõudu lahti haakida: manööverpataljon, mida on tugevdatud tankikompanii, suurtükipatarei, õhutõrje, luure ja tagalaga nii et ta saaks üksi tegutseda. Alates 2014. aastast oli see Vene standardne lähetusüksus ning pärast 2022. aastat jäi selle kasutamine soiku, kuna kaotused muutsid mustri raskesti ülalpeetavaks.",
+      "Mitte püsiv koosseis vaid viis brigaadi lahingujõudu lahti haakida: manööverpataljon, mida on tugevdatud tankiroodu, suurtükipatarei, õhutõrje, luure ja tagalaga nii et ta saaks üksi tegutseda. Alates 2014. aastast oli see Vene standardne lähetusüksus ning pärast 2022. aastat jäi selle kasutamine soiku, kuna kaotused muutsid mustri raskesti ülalpeetavaks.",
     composition: [
       "Üks motolaskur- või tankipataljon alusena",
-      "Tanki- või motolaskurkompanii, vahetatud sisse naaberpataljonist",
+      "Tanki- või motolaskurrood, vahetatud sisse naaberpataljonist",
       "Iseliikuvate haubitsate patarei ja sageli ka raketipatarei",
       "Brigaadilt saadud õhutõrje-, luure-, pioneeri- ja tagalaelemendid",
     ],
@@ -355,7 +355,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     composition: [
       "Kolm motolaskurpataljoni ja üks tankipataljon",
       "Üks iseliikuvate haubitsate divisjon ja üks õhutõrjedivisjon",
-      "Luure-, pioneer-, side-, KBRT- ja tagalakompaniid",
+      "Luure-, pioneer-, side-, KBRT- ja tagalaroodud",
     ],
     doctrineNote:
       "Rügement toetub oma diviisile nii nagu brigaad oma armeele. Teda ei saa lahti haakida ja kuhugi üksi saata nii nagu brigaadi, mis on täpselt see vahetus, mida 2008. aasta reformid teha püüdsid.",
@@ -371,11 +371,11 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Kaks iseliikuvate haubitsate divisjoni ja üks reaktiivsuurtükiväe divisjon",
       "Kaks õhutõrjedivisjoni, üks raketi- ja üks raketi-kahuridivisjon",
       "Tankitõrjedivisjon, luurepataljon, pioneerpataljon, sidepataljon",
-      "Elektroonilise võitluse, KBRT-, snaiprite ja droonikompaniid ning komandandikompanii",
-      "Tagalapataljon, remondipataljon ja meditsiinikompanii",
+      "Elektroonilise võitluse, KBRT-, snaiprite ja drooniroodud ning komandandirood",
+      "Tagalapataljon, remondipataljon ja meditsiinirood",
     ],
     doctrineNote:
-      "Vene brigaadiülemale alluvad otse lisaks pataljonidele ka kompaniid ja rühmad, mis lääne staabis oleks hallatamatu. See toimib sellepärast, et taktika on sisse treenitud ja ühetaoline, nii et enamik neist allüksustest vajab käsku ja mitte planeerimist.",
+      "Vene brigaadiülemale alluvad otse lisaks pataljonidele ka roodud ja rühmad, mis lääne staabis oleks hallatamatu. See toimib sellepärast, et taktika on sisse treenitud ja ühetaoline, nii et enamik neist allüksustest vajab käsku ja mitte planeerimist.",
   },
   "artillery-brigade": {
     name: "Suurtükiväebrigaad",
@@ -398,7 +398,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Madalaim tasand, millel on oma suurtükivägi, ning see, mille ümber pataljoni taktikaline grupp ehitatakse. Kuju sõltub masinast: BTR-pataljonis on lisaks tankitõrjerühm, sest BTR-i relv ei tee seda mida BMP kahur teeb.",
     composition: [
-      "Kolm motolaskurkompaniid",
+      "Kolm motolaskurroodu",
       "Miinipildujapatarei kuue kuni kaheksa toruga",
       "Granaadiheitjarühm AGS-17-ga",
       "Tankitõrjerühm BTR-idel olevates pataljonides",
@@ -409,18 +409,18 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Pataljonistaap on lääne mõõdupuu järgi tilluke — vanemasetäitja, asetäitja isikkoosseisu alal, asetäitja tagala alal ja suurtükiväenõunik. Sellest piisab, sest taktika võetakse riiulilt, ning just seepärast tugevdatakse iseseisvalt lähetatud pataljoni ülalt staabiohvitseridega.",
   },
   "motor-rifle-company": {
-    name: "Motolaskurkompanii",
+    name: "Motolaskurrood",
     strength: "Umbes 100",
     commander: "Kapitan",
     summary:
-      "Kolm rühma ja väike staabielement, rohkemat ei olegi. BTR-idel kompaniil võib lisaks olla tankitõrjejagu, mida BMP-kompanii ei vaja, ning see on ainus koht kus need kaks paberil erinevad.",
+      "Kolm rühma ja väike staabielement, rohkemat ei olegi. BTR-idel roodul võib lisaks olla tankitõrjejagu, mida BMP-rood ei vaja, ning see on ainus koht kus need kaks paberil erinevad.",
     composition: [
       "Kolm motolaskurrühma",
       "Umbes seitsmeliikmeline staabielement: ülem, asetäitja, vanemseersant, vanemmehaanik, meedik, granaadiheitja, maaradari operaator",
-      "Tankitõrjejagu BTR-idel olevates kompaniides",
+      "Tankitõrjejagu BTR-idel olevates roodudes",
     ],
     doctrineNote:
-      "Kompanii on väikseim element, millele antakse tavapäraselt oma luure- või julgestusülesanne — luuresalk on tavaliselt tugevdatud kompanii, mis töötab kuni viiskümmend kilomeetrit põhijõududest eespool.",
+      "Rood on väikseim element, millele antakse tavapäraselt oma luure- või julgestusülesanne — luuresalk on tavaliselt tugevdatud rood, mis töötab kuni viiskümmend kilomeetrit põhijõududest eespool.",
   },
   "motor-rifle-platoon": {
     name: "Motolaskurrühm",
@@ -456,9 +456,9 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "Umbes 170 meest ja 31 tanki",
     commander: "Podpolkovnik, mõnikord Mayor",
     summary:
-      "Üks iga motolaskurbrigaadi kohta ning koosseisu otsetule löögijõud. Tervikuna kasutatakse teda harva: kompaniid antakse tavaliselt jalaväepataljonidele, igaühele üks, ning nii saab pataljoni taktikaline grupp oma soomuse.",
+      "Üks iga motolaskurbrigaadi kohta ning koosseisu otsetule löögijõud. Tervikuna kasutatakse teda harva: roodud antakse tavaliselt jalaväepataljonidele, igaühele üks, ning nii saab pataljoni taktikaline grupp oma soomuse.",
     composition: [
-      "Kolm tankikompaniid, igaühes kümme tanki",
+      "Kolm tankiroodu, igaühes kümme tanki",
       "Pataljoniülema tank, mis teeb kokku kolmkümmend üks",
       "Side-, tagala- ja remondirühmad; oma jalaväge ei ole",
     ],
@@ -466,25 +466,25 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Tankipataljon, mis võitleb pataljonina, on piisavalt ebatavaline, et seda tähele panna. Koondunud pataljoni leidmine tähendab tavaliselt kas tankibrigaadi või -rügementi või rünnakut, mille puhul keegi loodab läbi murda.",
   },
   "tank-company": {
-    name: "Tankikompanii",
+    name: "Tankirood",
     strength: "Umbes 30 meest ja 10 tanki",
     commander: "Kapitan, kes juhib oma tanki pardalt",
     summary:
-      "Kolm rühma ja ülema tank. Kompanii on see soomusüksus, mis jalaväepataljonile juurde antakse, nii et see on tankielemendi suurus millega motolaskurülem tavaliselt tööd teeb.",
+      "Kolm rühma ja ülema tank. Rood on see soomusüksus, mis jalaväepataljonile juurde antakse, nii et see on tankielemendi suurus millega motolaskurülem tavaliselt tööd teeb.",
     composition: [
       "Kolm tankirühma, igaühes kolm tanki",
-      "Kompaniiülema tank",
+      "Roodu ülema tank",
       "Eraldi staabielementi ei ole: ülem võitleb oma masinaga",
     ],
     doctrineNote:
-      "Kuna ülem võitleb oma tanki pardal, ei ole tankikompaniil peaaegu mingit võimet midagi endast väljaspool koordineerida. See on teadlik valik — koordineerimist oodatakse jalaväepataljonilt, millele kompanii on antud.",
+      "Kuna ülem võitleb oma tanki pardal, ei ole tankiroodul peaaegu mingit võimet midagi endast väljaspool koordineerida. See on teadlik valik — koordineerimist oodatakse jalaväepataljonilt, millele rood on antud.",
   },
   "tank-platoon": {
     name: "Tankirühm",
     strength: "Üheksa meest ja kolm tanki",
     commander: "Leytenant",
     summary:
-      "Kolm tanki, mis liiguvad ja tulistavad koos. See on väikseim soomuselement, mida kunagi lahti haagitakse, ning jalaväekompaniiga töötav tankirühm on üks lahinguvälja tavalisemaid koosseise.",
+      "Kolm tanki, mis liiguvad ja tulistavad koos. See on väikseim soomuselement, mida kunagi lahti haagitakse, ning jalaväerooduga töötav tankirühm on üks lahinguvälja tavalisemaid koosseise.",
     composition: ["Kolm tanki, eesmine neist rühmaülema oma"],
     doctrineNote:
       "Kolmest tankist koosnev rühm on teadlikult nii väike, et ülem saab seda juhtida ka ainult käemärkide ja raadio abil, mis loeb siis kui segamine on raadiod ära võtnud.",
@@ -513,7 +513,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     composition: [
       "Kolm tulepatareid, igaühes kuus relva",
       "Juhtimisrühm tulejuhtimis- ja mõõdistusrühmadega",
-      "Manööverkompaniide juurde antud tulejuhid",
+      "Manööverroodude juurde antud tulejuhid",
     ],
     doctrineNote:
       "Vene suurtükiväge tulistatakse divisjoni ning mitte patarei kaupa ning koondatakse alale, mitte ühele punktile sisse lastuna. Üks tulistav relv on sisselaskmine; kaheksateist tulistavat relva on tegelik rünnak.",
@@ -530,7 +530,7 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Laskemoona- ja hooldusjaod",
     ],
     doctrineNote:
-      "Patareiülem eespool jalaväekompanii juures on lüli, mis muudab kokkupuute suurtükituleks. Tema leidmine ja kõrvaldamine on väärtuslikum kui ühe tema relva leidmine.",
+      "Patareiülem eespool jalaväeroodu juures on lüli, mis muudab kokkupuute suurtükituleks. Tema leidmine ja kõrvaldamine on väärtuslikum kui ühe tema relva leidmine.",
   },
   "mortar-battery": {
     name: "Miinipildujapatarei",
@@ -579,11 +579,11 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "Umbes 250",
     commander: "Podpolkovnik või Mayor",
     summary:
-      "Brigaadi omad silmad. Tal on soomustatud luurekompaniid, jalgsitööks mõeldud kompanii, radarijagu ja nüüd ka droonielement ning ta annab välja luuresalgad ja -patrullid, mis liiguvad brigaadist eespool.",
+      "Brigaadi omad silmad. Tal on soomustatud luureroodud, jalgsitööks mõeldud rood, radarijagu ja nüüd ka droonielement ning ta annab välja luuresalgad ja -patrullid, mis liiguvad brigaadist eespool.",
     composition: [
-      "Kaks luurekompaniid BRM- ja BRDM-masinatel",
-      "Jalgsiluure kompanii",
-      "Raadio- ja radariluure kompanii",
+      "Kaks luureroodu BRM- ja BRDM-masinatel",
+      "Jalgsiluure rood",
+      "Raadio- ja radariluure rood",
       "Droonielement Orlani klassi lennumasinatega",
     ],
     doctrineNote:
@@ -598,27 +598,27 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Õhudessantväe põhikoosseis ning põhjus miks relvaliik oma rügemendid alles jättis siis kui maavägi omadest loobus. Diviisis on kolm manöövrirügementi koos nende toetusüksustega, mis maaväediviisil oleksid, vähendatuna selleni mida transpordilennukid kanda jaksavad.",
     composition: [
-      "Kolm langevarjudessant- või dessantründerügementi",
+      "Kolm langevarjudessant- või ründedessantrügementi",
       "Suurtükiväerügement, õhutõrjedivisjon ja alates 2019. aastast tankipataljon",
       "Luure-, side-, pioneer-, KBRT-, dessanditoetus- ja tagalapataljonid",
-      "Droonikompanii",
+      "Droonirood",
     ],
     doctrineNote:
       "Diviisilt eeldatakse võimet võtta vastase seljataga kaks kuni neli objekti, millest igaüht kaitseb vastase jalaväepataljon, ning seal kaks kuni kolm päeva vastu pidada. Need numbrid on kogu relvaliigi olemasolu põhjendus ning nad eeldavad õhudessanti, mida pärast 2022. aastat ei ole suures mahus proovitud.",
   },
   "air-assault-brigade": {
-    name: "Dessantründebrigaad",
+    name: "Ründedessantbrigaad",
     strength: "3000–3500",
     commander: "Polkovnik",
     summary:
-      "Dessantründerügement, millele on külge pandud diviisi toetusüksused, nii et ta saaks üksi tegutseda. Brigaade viiakse sisse helikopteritega, mitte langevarjuga. Langevarjubrigaade õhudessantväes enam ei ole: olemasolevad kujundati ümber diviisideks.",
+      "Ründedessantrügement, millele on külge pandud diviisi toetusüksused, nii et ta saaks üksi tegutseda. Brigaade viiakse sisse helikopteritega, mitte langevarjuga. Langevarjubrigaade õhudessantväes enam ei ole: olemasolevad kujundati ümber diviisideks.",
     composition: [
-      "Kolm dessantründepataljoni BMD-del",
+      "Kolm ründedessantpataljoni BMD-del",
       "Suurtükiväedivisjon, õhutõrjedivisjon ja tankipataljon",
       "Luure-, side-, pioneer-, KBRT-, dessanditoetus- ja tagalaüksused",
     ],
     doctrineNote:
-      "Brigaadilt eeldatakse kahte kuni kolme objekti vastase seljataga, millest igaüht kaitseb vastase kompanii, ning umbes kolme päeva iseseisvat tegevust. Pool diviisi ulatusest ligikaudu poole diviisi jõuga, kohale toimetatuna helikopteriga langevarju asemel.",
+      "Brigaadilt eeldatakse kahte kuni kolme objekti vastase seljataga, millest igaüht kaitseb vastase rood, ning umbes kolme päeva iseseisvat tegevust. Pool diviisi ulatusest ligikaudu poole diviisi jõuga, kohale toimetatuna helikopteriga langevarju asemel.",
   },
   "parachute-regiment": {
     name: "Langevarjudessantrügement",
@@ -629,19 +629,19 @@ export const etFormations: Record<string, FormationTranslation> = {
     composition: [
       "Kolm langevarjudessantpataljoni",
       "Iseliikuva suurtükiväe divisjon ja õhutõrjepatarei",
-      "Luure-, side-, pioneeri- ja tagalakompaniid",
+      "Luure-, side-, pioneeri- ja tagalaroodud",
     ],
     doctrineNote:
-      "Dessantründerügement on sama üksus, mis toimetatakse kohale helikopteriga langevarju asemel, väiksema ulatuse ja lühema ajaga. Vahe on kohaletoimetamises, mitte struktuuris.",
+      "Ründedessantrügement on sama üksus, mis toimetatakse kohale helikopteriga langevarju asemel, väiksema ulatuse ja lühema ajaga. Vahe on kohaletoimetamises, mitte struktuuris.",
   },
   "parachute-battalion": {
     name: "Langevarjudessantpataljon",
     strength: "400–450",
     commander: "Podpolkovnik",
     summary:
-      "Motolaskurpataljonist väiksem, sest kõik selle sees peab mahtuma Il-76 pardale. Tal on samad allüksuste liigid — kolm kompaniid, miinipildujapatarei, toetusrühmad — kergemal kujul.",
+      "Motolaskurpataljonist väiksem, sest kõik selle sees peab mahtuma Il-76 pardale. Tal on samad allüksuste liigid — kolm roodu, miinipildujapatarei, toetusrühmad — kergemal kujul.",
     composition: [
-      "Kolm langevarjudessantkompaniid",
+      "Kolm langevarjudessantroodu",
       "Miinipildujapatarei",
       "Tankitõrje-, õhutõrje-, side- ja tagalarühmad",
       "Droonirühm, lisatud Ukraina sõja käigus",
@@ -650,17 +650,17 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Pataljon on suurim element, mida saab ühe lennuga alla heita, mistõttu nii suur osa õhudessantväe planeerimisest on kirja pandud pataljoni ning mitte rügemendi tasandil.",
   },
   "parachute-company": {
-    name: "Langevarjudessantkompanii",
+    name: "Langevarjudessantrood",
     strength: "Umbes 80",
     commander: "Kapitan",
     summary:
-      "Kolm rühma ja staap, umbes neli viiendikku oma motolaskurvastest. Alates 2023. aastast on osa kompaniisid ümber korraldatud ründekompaniideks sellise lahingutegevuse jaoks, mida Ukraina sõda tegelikult nõuab.",
+      "Kolm rühma ja staap, umbes neli viiendikku oma motolaskurvastest. Alates 2023. aastast on osa roodusid ümber korraldatud ründeroodudeks sellise lahingutegevuse jaoks, mida Ukraina sõda tegelikult nõuab.",
     composition: [
       "Kolm langevarjudessantrühma",
-      "Kompanii staap koos kuulipilduja- ja tankitõrjejaoga",
+      "Roodu staap koos kuulipilduja- ja tankitõrjejaoga",
     ],
     doctrineNote:
-      "Õhudessantväe kompaniisid on ettevalmistatud positsioonide vastu kasutatud ründejalaväena palju rohkem kui õhudessantväena. Ründekompanii on selle tunnistamine ning on lahtine kas sellest saab püsiv struktuur.",
+      "Õhudessantväe roodusid on ettevalmistatud positsioonide vastu kasutatud ründejalaväena palju rohkem kui õhudessantväena. Ründerood on selle tunnistamine ning on lahtine kas sellest saab püsiv struktuur.",
   },
   "parachute-platoon": {
     name: "Langevarjudessantrühm",
@@ -751,13 +751,13 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Motolaskurbrigaad dessantrolli ja ühe õhudessandiks õpetatud pataljoniga. Ta on maaväebrigaadist kergem: vähem tanke, kergem suurtükivägi ning masinad, mis on valitud kaldale ujumiseks, mitte soomusjõuga võitlemiseks.",
     composition: [
-      "Kaks või kolm merejalaväepataljoni ja üks dessantründepataljon",
-      "Tankipataljon või -kompanii",
+      "Kaks või kolm merejalaväepataljoni ja üks ründedessantpataljon",
+      "Tankipataljon või -rood",
       "Iseliikuva suurtükiväe, reaktiivsuurtükiväe ja õhutõrje divisjonid",
       "Luure-, pioneeri-, side- ja tagalaüksused",
     ],
     doctrineNote:
-      "Igas merejalaväebrigaadis on üks dessantründepataljon ning tema ohvitserid õpivad Rjazanis koos õhudessantväega. See ühine kool on põhjus miks ohvitserid liiguvad nende kahe relvaliigi vahel palju kergemini kui kummagi ja maaväe vahel.",
+      "Igas merejalaväebrigaadis on üks ründedessantpataljon ning tema ohvitserid õpivad Rjazanis koos õhudessantväega. See ühine kool on põhjus miks ohvitserid liiguvad nende kahe relvaliigi vahel palju kergemini kui kummagi ja maaväe vahel.",
   },
 
   // --- Õhu-kosmosevägi -----------------------------------------------------
@@ -821,9 +821,9 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Liikuvus oma pealetungile ja liikumatus vastase omale. Ta murrab läbi, ehitab ülepääse ja mineerib ning kaitses koostatakse mineerimisplaan enne tuleplaani.",
     composition: [
-      "Pioneeri-sapöörikompanii",
-      "Pontoon- või sillakompanii",
-      "Takistuste kõrvaldamise kompanii miinitõrjemasinatega",
+      "Pioneeri-sapöörirood",
+      "Pontoon- või sillarood",
+      "Takistuste kõrvaldamise rood miinitõrjemasinatega",
       "Tehnika- ja varustusrühm",
     ],
     doctrineNote:
@@ -835,16 +835,12 @@ export const etFormations: Record<string, FormationTranslation> = {
     commander: "Podpolkovnik",
     summary:
       "Brigaadi juhtimispunktid ja nendevahelised ühendused. Ta ehitab põhi-, varu- ja tagalajuhtimispunkti ning hoiab need rääkimas ka siis kui nad ümber paiknevad.",
-    composition: [
-      "Juhtimispunkti kompanii",
-      "Raadiorelee- ja kaablikompanii",
-      "Side turvalisuse jagu",
-    ],
+    composition: ["Juhtimispunkti rood", "Raadiorelee- ja kaablirood", "Side turvalisuse jagu"],
     doctrineNote:
       "Brigaadi juhitakse masinatest, mitte hoonetest, ning enamik neist masinatest kuulub sellele pataljonile. Antennikobara leidmine on kiireim viis ülema leidmiseks.",
   },
   "brigade-ew-company": {
-    name: "Elektroonilise võitluse kompanii",
+    name: "Elektroonilise võitluse rood",
     strength: "Umbes 80",
     commander: "Kapitan või Mayor",
     summary:
@@ -855,30 +851,30 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Tehnilise toetuse jagu",
     ],
     doctrineNote:
-      "Segaja annab oma asukoha igale kuulajale ise teada, nii et kompanii töötab puhangutena positsioonidelt mille ta seejärel maha jätab. Pidevalt saatev segaja on suurtükiväe sihtmärk.",
+      "Segaja annab oma asukoha igale kuulajale ise teada, nii et rood töötab puhangutena positsioonidelt mille ta seejärel maha jätab. Pidevalt saatev segaja on suurtükiväe sihtmärk.",
   },
   "brigade-nbc-company": {
-    name: "KBRT-kaitse kompanii",
+    name: "KBRT-kaitse rood",
     strength: "Umbes 90",
     commander: "Kapitan",
     summary:
       "Saastunud maastiku luure, inimeste ja masinate puhastamine ning suits. Kolmest ülesandest on tegelikult kasutuses suits.",
     composition: ["KBRT-luurerühm", "Puhastusrühm", "Suitsurühm"],
     doctrineNote:
-      "Suitsu käsitatakse manöövrivahendina, mitte viimase abinõuna. Lagedat maad ületavale rünnakule eelneb tavaliselt selle kompanii pandud kate, mis teeb tema masinatest usaldusväärse hoiatuse, et rünnak on tulemas.",
+      "Suitsu käsitatakse manöövrivahendina, mitte viimase abinõuna. Lagedat maad ületavale rünnakule eelneb tavaliselt selle roodu pandud kate, mis teeb tema masinatest usaldusväärse hoiatuse, et rünnak on tulemas.",
   },
   "sniper-company": {
-    name: "Snaiprikompanii",
+    name: "Snaiprirood",
     strength: "Umbes 60",
     commander: "Kapitan",
     summary:
-      "Brigaadi väljaõpetatud laskurite varu, loodud pärast 2010. aastat ja kasutusel paaridena või väikeste gruppidena, mitte kompaniina.",
+      "Brigaadi väljaõpetatud laskurite varu, loodud pärast 2010. aastat ja kasutusel paaridena või väikeste gruppidena, mitte roodina.",
     composition: ["Kolm snaiprirühma, kasutusel paaridena", "Vaatlus- ja varustusjagu"],
     doctrineNote:
       "Teda hoitakse keskselt, et ülem saaks lõiku tugevdada vaatluse, mitte tulega. Tema tegelik toode on ettekanne: paar mis vaatleb, on väärtuslikum kui see mis tulistab.",
   },
   "uav-company": {
-    name: "Mehitamata õhusõidukite kompanii",
+    name: "Mehitamata õhusõidukite rood",
     strength: "Umbes 70",
     commander: "Kapitan või Mayor",
     summary:
@@ -889,7 +885,7 @@ export const etFormations: Record<string, FormationTranslation> = {
       "Maapealse juhtimise ning hoolduse jaod",
     ],
     doctrineNote:
-      "See kompanii sulgeb luure- ja tulesüsteemi ringi brigaadi sees: tema droon leiab sihtmärgi ja brigaadi enda suurtükid teenindavad selle ära ilma kelleltki kõrgemalt küsimata. Aeg avastamisest esimese lasuni on brigaadi mõõt ning selle määrab just see kompanii.",
+      "See rood sulgeb luure- ja tulesüsteemi ringi brigaadi sees: tema droon leiab sihtmärgi ja brigaadi enda suurtükid teenindavad selle ära ilma kelleltki kõrgemalt küsimata. Aeg avastamisest esimese lasuni on brigaadi mõõt ning selle määrab just see rood.",
   },
   "mto-battalion": {
     name: "Materiaal-tehnilise toetuse pataljon",
@@ -898,9 +894,9 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Kütus, laskemoon, toit ja transport kogu brigaadile, lükatuna ratastel ettepoole pataljonideni.",
     composition: [
-      "Autotranspordikompanii",
-      "Kütuse- ja määrdeainete kompanii",
-      "Varustus- ja teeninduskompanii",
+      "Autotranspordirood",
+      "Kütuse- ja määrdeainete rood",
+      "Varustus- ja teenindusrood",
       "Välipagaritöökoda ning pesu- ja saunaelement",
     ],
     doctrineNote:
@@ -913,15 +909,15 @@ export const etFormations: Record<string, FormationTranslation> = {
     summary:
       "Evakueerimine ja remont ilma tehaseni jõudmata: ta veab ära selle mida saab pukseerida ja parandab selle mida saab väliparklas parandada.",
     composition: [
-      "Soomusmasinate remondikompanii",
-      "Ratasmasinate ja suurtükiväe remondikompanii",
+      "Soomusmasinate remondirood",
+      "Ratasmasinate ja suurtükiväe remondirood",
       "Evakuatsioonirühm soomusevakuatsioonimasinatega",
     ],
     doctrineNote:
       "Enamik Vene soomuskaotustest on mahajäetud, mitte hävitatud masinad, mis teeb evakuatsioonirühma väärtuslikumaks kui tema taga olevad remonditöökojad. Üleöö lahinguväljale jäänud tank on tavaliselt kaotatud tank.",
   },
   "brigade-medical-company": {
-    name: "Meditsiinikompanii",
+    name: "Meditsiinirood",
     strength: "Umbes 60",
     commander: "Meditsiiniteenistuse Mayor",
     summary:
@@ -962,7 +958,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "Umbes 20",
     commander: "Leytenant",
     summary:
-      "Pataljoniülema enda silmad, mis töötavad mõni kilomeeter kompaniidest ees, mitte sügaval.",
+      "Pataljoniülema enda silmad, mis töötavad mõni kilomeeter roodudest ees, mitte sügaval.",
     composition: [
       "Kolm luurejagu BMP-del või BRDM-idel",
       "Väike droonielement enamikus pataljonides alates 2022. aastast",
@@ -974,7 +970,7 @@ export const etFormations: Record<string, FormationTranslation> = {
     name: "Siderühm",
     strength: "Umbes 20",
     commander: "Leytenant",
-    summary: "Pataljoni juhtimispunkt ja raadiovõrgud kompaniideni.",
+    summary: "Pataljoni juhtimispunkt ja raadiovõrgud roodudeni.",
     composition: ["Juhtimispunkti jagu", "Raadiojagu", "Kaabli- ja käskjalajagu"],
     doctrineNote:
       "Pataljoni juhtimismasinal on rohkem antenne kui millelgi muul kolonnis. Just see teeb ta äratuntavaks ning teeb temast esimese pihta lastava.",
@@ -993,23 +989,23 @@ export const etFormations: Record<string, FormationTranslation> = {
     name: "Materiaal-tehnilise toetuse rühm",
     strength: "Umbes 30",
     commander: "Leytenant või Starshiy leytenant",
-    summary: "Kütus, laskemoon ja toit pataljonile ning varustusahela viimane lüli kompaniidesse.",
+    summary: "Kütus, laskemoon ja toit pataljonile ning varustusahela viimane lüli roodudesse.",
     composition: ["Transpordijagu", "Hooldusjagu", "Toitlustusjagu"],
     doctrineNote:
-      "Tema veoautod peavad kompaniideni jõudma ja just selle on droonide tapatsoon kõige raskemaks teinud. See surve, mitte veoautode puudus, on põhjus miks sellel tasandil on ilmunud väikesed vähese jäljega masinad.",
+      "Tema veoautod peavad roodudeni jõudma ja just selle on droonide tapatsoon kõige raskemaks teinud. See surve, mitte veoautode puudus, on põhjus miks sellel tasandil on ilmunud väikesed vähese jäljega masinad.",
   },
   "battalion-medical-post": {
     name: "Pataljoni meditsiinipunkt",
     strength: "Umbes kaheksa",
     commander: "Pataljoni meditsiiniohvitser",
     summary:
-      "Esmaabi ja triaaž pataljonis ning punkt kuhu haavatud tuuakse enne kui brigaadi meditsiinikompanii nad üle võtab.",
+      "Esmaabi ja triaaž pataljonis ning punkt kuhu haavatud tuuakse enne kui brigaadi meditsiinirood nad üle võtab.",
     composition: [
       "Pataljoni meditsiiniohvitser ja sanitarid",
       "Soomustatud kiirabimasin või mis tahes saadaolev sõiduk",
     ],
     doctrineNote:
-      "Punkt püsib kompaniide taga lähedal, sest kaevikust väljakandmine on piirav samm. Ta liigub koos nendega ning on harva rohkem kui paar kilomeetrit tagapool.",
+      "Punkt püsib roodude taga lähedal, sest kaevikust väljakandmine on piirav samm. Ta liigub koos nendega ning on harva rohkem kui paar kilomeetrit tagapool.",
   },
   "battalion-ad-section": {
     name: "Õhutõrjejagu",
@@ -1026,9 +1022,9 @@ export const etFormations: Record<string, FormationTranslation> = {
     strength: "Umbes üheksa",
     commander: "Serzhant",
     summary:
-      "Kolm Metise või Fagoti heitjat BTR-kompaniis, mis annavad kompaniiülemale vastuse soomukitele mida ta muidu kahjustada ei suudaks.",
+      "Kolm Metise või Fagoti heitjat BTR-roodus, mis annavad roodu ülemale vastuse soomukitele mida ta muidu kahjustada ei suudaks.",
     composition: ["Kolm tankitõrjeraketimeeskonda"],
     doctrineNote:
-      "BMP-kompaniil vastet ei ole, sest igal tema vedukil on juba rakett. See jagu on järjekordne märk, et kompanii on BTR-idel.",
+      "BMP-roodul vastet ei ole, sest igal tema vedukil on juba rakett. See jagu on järjekordne märk, et rood on BTR-idel.",
   },
 };

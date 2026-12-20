@@ -138,7 +138,7 @@ export const etTanks: Record<string, ItemTranslation> = {
       "T-72 kere ja käiguosa",
       "Väga madal lai torn ilma peakahurita",
     ],
-    placements: ["Valitud tankirügementidele allutatud tankitoetuskompaniid"],
+    placements: ["Valitud tankirügementidele allutatud tankitoetusroodud"],
     doctrineNote:
       "Ehitatud linna- ja kinnisele maastikule, kus tankidel jääb puudu tõstenurgast ja tulemahust.",
     crew: "5",

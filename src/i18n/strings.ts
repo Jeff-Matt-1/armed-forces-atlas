@@ -996,7 +996,7 @@ const et: Record<StringKey, string> = {
   "structure.legendIcon":
     "Kujund raami sees näitab relvaliiki: ristiga ovaal on motolaskur, puhas ovaal on tank, täidetud punkt on suurtükivägi.",
   "structure.legendEchelon":
-    "Märgid raami kohal näitavad suurust: punktid loevad jagusid ja rühmi, kriipsud kompaniidest rügementideni, ristid brigaadidest rinneteni.",
+    "Märgid raami kohal näitavad suurust: punktid loevad jagusid ja rühmi, kriipsud roodudest rügementideni, ristid brigaadidest rinneteni.",
   "structure.below": "Allpool seda tasandit",
   "structure.levels": "{count} üksust allpool",
   "structure.noChildren": "Selle haru madalaim tasand.",
@@ -1007,7 +1007,7 @@ const et: Record<StringKey, string> = {
   "category.podrazdeleniye": "Allüksus (podrazdeleniye)",
   "echelon.squad": "Jagu",
   "echelon.platoon": "Rühm",
-  "echelon.company": "Kompanii",
+  "echelon.company": "Rood",
   "echelon.battalion": "Pataljon",
   "echelon.regiment": "Rügement",
   "echelon.brigade": "Brigaad",

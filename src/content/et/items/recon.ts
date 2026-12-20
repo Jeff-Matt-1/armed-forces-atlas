@@ -13,7 +13,7 @@ export const etRecon: Record<string, ItemTranslation> = {
       "Terav paadikere madala ümara profiiliga",
     ],
     placements: [
-      "Motolaskur- ja tankirügementide luurekompaniid",
+      "Motolaskur- ja tankirügementide luureroodud",
       "Alusmasin kiirgus- ja keemialuure ning tankitõrjeraketi variantidele",
     ],
     doctrineNote:
@@ -31,7 +31,7 @@ export const etRecon: Record<string, ItemTranslation> = {
       "Lisavarrasantennid luure sidevarustuse jaoks",
     ],
     placements: [
-      "Motolaskur- ja tankibrigaadide luurekompaniid",
+      "Motolaskur- ja tankibrigaadide luureroodud",
       "Töötab ees nende üksuste jaoks, kellele ta ette kannab",
     ],
     doctrineNote:

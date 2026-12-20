@@ -268,7 +268,7 @@ export const etVessels: Record<string, ItemTranslation> = {
       "Veab soomust laevalt kaldale",
     ],
     doctrineNote:
-      "Kui Ropucha maabutab kompanii, siis see viib kaldale kolm sõidukit peaaegu kaks korda kiiremini. Ta on dessandi viimane etapp, mitte kogu dessant.",
+      "Kui Ropucha maabutab roodu, siis see viib kaldale kolm sõidukit peaaegu kaks korda kiiremini. Ta on dessandi viimane etapp, mitte kogu dessant.",
     crew: "Umbes 6",
     service: "Kasutuses",
   },

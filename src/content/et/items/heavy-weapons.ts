@@ -11,7 +11,7 @@ export const etHeavyWeapons: Record<string, ItemTranslation> = {
       "Kandesang katte kohal ees",
       "Lindikast ripub lukukoja all",
     ],
-    placements: ["Iga motolaskurjao kuulipildur", "Motolaskurkompaniide relvarühm"],
+    placements: ["Iga motolaskurjao kuulipildur", "Motolaskurroodude relvarühm"],
     doctrineNote:
       "Jao tulealus. Grau ja Bartles märgivad, et Vene jalavägi seob ja surub alla oma automaattulega, samal ajal kui hävitustöö teeb suurtükivägi.",
     crew: "1–2",

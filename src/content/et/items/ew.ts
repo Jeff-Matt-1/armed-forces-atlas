@@ -11,7 +11,7 @@ export const etEw: Record<string, ItemTranslation> = {
       "Mingit relva ei ole — alusel, kus oleks kahur, on taldrikud",
     ],
     placements: [
-      "Ringkonna ja armee tasandil paiknevad elektroonilise sõjapidamise brigaadid ja kompaniid",
+      "Ringkonna ja armee tasandil paiknevad elektroonilise sõjapidamise brigaadid ja roodud",
       "Paigutatakse katma allüksust, mitte üksust",
     ],
     doctrineNote:
@@ -44,7 +44,7 @@ export const etEw: Record<string, ItemTranslation> = {
       "Kandjaks KamAZ 6x6 varjualusega",
     ],
     placements: [
-      "Brigaadide elektroonilise sõjapidamise kompaniid ja armee tasandi pataljonid",
+      "Brigaadide elektroonilise sõjapidamise roodud ja armee tasandi pataljonid",
       "Paigutatakse katma piirkonda, mitte üksusega kaasa minema",
     ],
     doctrineNote:
@@ -61,7 +61,7 @@ export const etEw: Record<string, ItemTranslation> = {
       "Meeskond töötab masti tõstmiseks katusel, nii et teda nähakse sageli hõivatuna",
     ],
     placements: [
-      "Motolaskur- ja tankibrigaadide koosseisulised elektroonilise sõjapidamise kompaniid",
+      "Motolaskur- ja tankibrigaadide koosseisulised elektroonilise sõjapidamise roodud",
       "Töötab ees koos allüksusega, kuhu ta kuulub",
     ],
     doctrineNote:

@@ -47,7 +47,7 @@ export const etEngineering: Record<string, ItemTranslation> = {
       "Pukseerimisvarustus ja varuroomik kere esiosal",
     ],
     placements: [
-      "Tanki- ja motolaskurbrigaadide remondi- ja evakuatsioonikompaniid",
+      "Tanki- ja motolaskurbrigaadide remondi- ja evakuatsiooniroodud",
       "Üks või rohkem iga tankipataljoni kohta",
     ],
     doctrineNote:

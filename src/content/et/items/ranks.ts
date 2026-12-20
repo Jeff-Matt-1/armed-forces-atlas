@@ -36,7 +36,7 @@ export const etRanks: Record<string, ItemTranslation> = {
   "rank-starshiy-serzhant": ground("Vanemseersant", "Rühmaülema asetäitja."),
   "rank-starshina": ground(
     "Veebel",
-    "Kompanii vanem allohvitser; vastutab varustuse ja distsipliini eest.",
+    "Roodu vanem allohvitser; vastutab varustuse ja distsipliini eest.",
   ),
   "rank-praporshchik": ground(
     "Vanemveebel",
@@ -53,9 +53,9 @@ export const etRanks: Record<string, ItemTranslation> = {
   "rank-leytenant": ground("Leitnant", "Rühmaülem."),
   "rank-starshiy-leytenant": ground(
     "Vanemleitnant (Eesti redelis vastet ei ole)",
-    "Vanem rühmaülem või kompaniiülema asetäitja.",
+    "Vanem rühmaülem või roodu ülema asetäitja.",
   ),
-  "rank-kapitan": ground("Kapten", "Kompaniiülem."),
+  "rank-kapitan": ground("Kapten", "Roodu ülem."),
   "rank-mayor": ground("Major", "Pataljoniülema asetäitja või staabiohvitser."),
   "rank-podpolkovnik": ground(
     "Kolonelleitnant",

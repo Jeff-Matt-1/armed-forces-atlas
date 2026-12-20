@@ -28,9 +28,9 @@ export const etDrones: Record<string, ItemTranslation> = {
       "Üks tõukepropeller keskkeha taga",
       "Väiksem kui Orlan-10, stardib käest või katapuldilt",
     ],
-    placements: ["Pataljoni ja kompanii luure", "Eriüksused ja õhudessantväed"],
+    placements: ["Pataljoni ja roodu luure", "Eriüksused ja õhudessantväed"],
     doctrineNote:
-      "Nii lühikese ulatusega ja nii odav, et väikesed üksused saavad teda vabalt kasutada. Kui Orlan teenib brigaadi kahureid, siis see teenib kompaniiülema enda silmi.",
+      "Nii lühikese ulatusega ja nii odav, et väikesed üksused saavad teda vabalt kasutada. Kui Orlan teenib brigaadi kahureid, siis see teenib roodu ülema enda silmi.",
     service: "Kasutuses",
   },
   forpost: {

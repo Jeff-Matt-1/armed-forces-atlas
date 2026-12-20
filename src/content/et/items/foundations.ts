@@ -15,7 +15,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
     ],
     placements: [
       "Tanki- ja motolaskurbrigaadide ning -rügementide tankipataljonid",
-      "Üldväepataljonidele allutatud tankikompaniid",
+      "Üldväepataljonidele allutatud tankiroodud",
     ],
     doctrineNote:
       "Tank on üldväegrupeeringu kaitstud otsetulelöök. Ta liigub siis, kui suurtükivägi on eesmärgi alla surunud.",
@@ -34,7 +34,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Tanki kõrval õhuke soomus",
     ],
     placements: [
-      "BMP-dega varustatud pataljonide motolaskurkompaniid",
+      "BMP-dega varustatud pataljonide motolaskurroodud",
       "Õhudessantüksused (VDV) kasutavad BMD-perekonda",
     ],
     doctrineNote:
@@ -54,7 +54,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Küljeluugid, mitte suur tagaramp",
     ],
     placements: [
-      "BTR-idega varustatud pataljonide motolaskurkompaniid",
+      "BTR-idega varustatud pataljonide motolaskurroodud",
       "Laialt kasutusel merejalaväes ja sisevägedes",
     ],
     doctrineNote:
@@ -78,7 +78,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Üldväearmeede suurtükiväebrigaadid",
     ],
     doctrineNote:
-      "Grau ja Bartles: tuli on peamine hävitusvahend. Enamikus Vene taktikalistes tegevustes on põhirõhk liikursuurtükiväe divisjonil, mitte tankikompaniil.",
+      "Grau ja Bartles: tuli on peamine hävitusvahend. Enamikus Vene taktikalistes tegevustes on põhirõhk liikursuurtükiväe divisjonil, mitte tankiroodul.",
     crew: "4–5",
     service: "Kategooria",
   },
@@ -151,7 +151,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Start katapuldilt või käest, maandumine langevarjuga",
     ],
     placements: [
-      "Manöövribrigaadide mehitamata õhusõidukite kompaniid",
+      "Manöövribrigaadide mehitamata õhusõidukite roodud",
       "Suurtükiväeüksused tule korrigeerimiseks",
     ],
     doctrineNote:
@@ -171,7 +171,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Kahurit ei ole, raketikonteinereid ei ole",
     ],
     placements: [
-      "Manöövribrigaadide elektroonilise sõjapidamise kompaniid",
+      "Manöövribrigaadide elektroonilise sõjapidamise roodud",
       "Armee tasandi iseseisvad elektroonilise sõjapidamise brigaadid",
     ],
     doctrineNote:
@@ -190,7 +190,7 @@ export const etFoundations: Record<string, ItemTranslation> = {
       "Seal, kus lahingumasin kannab relvi, on sensorid ja antennid",
       "Enamasti ujuv, nii et jõgi luuret ei peata",
     ],
-    placements: ["Brigaadide luurekompaniid ja -pataljonid", "Suurtükiväe luurepatareid"],
+    placements: ["Brigaadide luureroodud ja -pataljonid", "Suurtükiväe luurepatareid"],
     doctrineNote:
       "Luure on olemas selleks, et anda kahuritele sihtmärke. Enamasti käivitab avastamine suurtükitule, mitte manöövrilahingu.",
     crew: "4–6",
